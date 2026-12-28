@@ -7,8 +7,6 @@ lead: "Why I build AI agents, and what I’ve done."
 <section class="section">
   <div class="wrap">
     <article class="letter">
-      <p class="letter-meta">Hyderabad, India</p>
-
       <p>Dear hiring team,</p>
 
       <p>I am incredibly passionate about building AI agents that people can trust. I have spent my professional career in various aspects of developing AI technology, and most recently I have focused on agentic systems. I am a deeply humanitarian person and a big believer in ending suffering for all species. I take responsibility and care deeply for human well-being. I have worked on almost every part of an agent: the tools it calls, the context it sees, the sandbox it works in, the evals and judges that check it, and the platform that keeps it running.</p>
