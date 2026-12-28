@@ -166,9 +166,9 @@ section.dark::before, .dark + .section:not(.dark)::before { content: ""; positio
 .muted { color: var(--quiet); }
 
 /* cards with the brush line */
-.card, .degree, .risk-card, .browser, .letter, .chart-fig { position: relative; }
-:is(.card, .degree, .risk-card, .browser, .letter)::after, .cover::after, .project-media::after { content: ""; position: absolute; inset: 0; border: 16px solid transparent; border-image: url(../images/scene/frame.png) 34 / 16px stretch; pointer-events: none; z-index: 2; }
-.dark :is(.card, .risk-card, .browser)::after, .featured::after { filter: invert(.92); }
+.card, .degree, .browser, .letter, .chart-fig { position: relative; }
+:is(.card, .degree, .browser, .letter)::after, .cover::after, .project-media::after { content: ""; position: absolute; inset: 0; border: 16px solid transparent; border-image: url(../images/scene/frame.png) 34 / 16px stretch; pointer-events: none; z-index: 2; }
+.dark :is(.card, .art, .browser)::after, .featured::after { filter: invert(.92); }
 .card-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 24px; } .card { background: var(--card); padding: 30px; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; } .card h3 { font-size: 29px; margin: 4px 0 10px; } .card .label { font-size: 16px; }
 .degree-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 24px; } .degree { background: var(--card); padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; }
@@ -215,7 +215,7 @@ th, td { text-align: left; font-weight: 400; padding: 11px 0; border-bottom: 1px
 
 /* cover letter */
 .letter { max-width: 900px; margin: 0 auto; background: var(--card); padding: clamp(32px, 6vw, 84px); font-size: 19px; line-height: 1.62; } .letter > * + * { margin-top: 1.1em; } .letter-meta { color: var(--quiet); } .letter-list { margin: 1em 0 0; padding: 0; counter-reset: l; list-style: none; } .letter-list li { padding-left: 46px; counter-increment: l; } .letter-list li::before { content: counter(l); position: absolute; left: 0; top: 0; font: 44px/1 var(--brush); color: var(--red); } .letter-sign strong { font: 38px/1.2 var(--brush); }
-.risk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .risk-card { background: var(--card); padding: 26px 26px 30px; } .risk-art svg { width: 100%; height: auto; display: block; } .risk-card h3 { margin: 16px 0 16px; } .risk-no { display: none; }
+.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; } .proof .art { aspect-ratio: 5 / 3.8; } .proof h3 { font-size: 34px; margin: 20px 0 8px; } .proof p:not(.links) { color: var(--quiet); } .proof .links { margin-top: 10px; }
 
 /* blog */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; } .filters button { border: 0; background: rgb(18 23 26 / .62); color: var(--foam); box-shadow: inset 0 0 0 2px #6E8187; padding: 9px 15px; font-weight: 600; font-size: 17px; } .filters span { font-weight: 400; margin-left: 4px; } .filters button:hover { box-shadow: inset 0 0 0 2px var(--foam); } .filters [aria-pressed=true] { background: var(--foam); color: var(--ink); box-shadow: none; }
@@ -247,7 +247,7 @@ main:has(> :is(.dark, .soft):last-child) + footer { margin-top: 0; }
 
 @media (max-width: 900px) {
   body { font-size: 17px; }
-  .head, .deck, .judge figure, .sec-head, .degree-grid, .role, .stack-group, .project, .project:nth-of-type(even), .inside-body, .also, .split, .paper-feature, .card-grid, .pillars, .risk-grid { grid-template-columns: minmax(0, 1fr); }
+  .head, .deck, .judge figure, .sec-head, .degree-grid, .role, .stack-group, .project, .project:nth-of-type(even), .inside-body, .also, .split, .paper-feature, .card-grid, .pillars, .proofs { grid-template-columns: minmax(0, 1fr); }
   .burger { display: block; background: none; border: 0; font-weight: 700; padding: 8px 0; z-index: 9; position: relative; }
   .js .top nav { display: none; } .js .top.open nav { display: block; position: fixed; inset: 0; z-index: 8; overflow-y: auto; background: url(../images/scene/night.webp) 50% 100% / cover var(--ink); padding: 92px clamp(20px, 4vw, 48px) 60px; } html:not(.js) .top nav { display: none; }
   .js:has(.top.open) { overflow: hidden; } .top.open .burger { position: fixed; right: clamp(20px, 4vw, 48px); top: 22px; }
