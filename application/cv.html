@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mukul Namagiri, CV</title>
+<style>
+  /* static files, so the PDF embeds ordinary TrueType fonts that applicant-tracking systems can read */
+  @font-face { font-family: Archivo; src: url(fonts/archivo-regular.ttf); font-weight: 400; }
+  @font-face { font-family: Archivo; src: url(fonts/archivo-semibold.ttf); font-weight: 600; }
+  @font-face { font-family: "Archivo Wide"; src: url(fonts/archivo-semibold-wide.ttf); font-weight: 600; }
+
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #1B1A2E; --soft: #5B5A70; --rule: #DCDBE4; --tag: #FFC72E; }
+  body { font: 400 9.3pt/1.42 Archivo, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; } ul { list-style: none; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; break-after: page; padding: 0 16mm; }
+  .page:last-child { break-after: auto; } .page + .page { padding-top: 13mm; }
+  header { background: var(--tag); margin: 0 -16mm; padding: 10mm 16mm 6mm; }
+  h1 { font-size: 27pt; font-weight: 600; font-family: "Archivo Wide"; letter-spacing: -.02em; line-height: 1; }
+  .role { font-size: 11.5pt; font-weight: 600; margin-top: 1.8mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0 6mm; margin-top: 3.4mm; font-size: 8.8pt; }
+  .sum { font-size: 10.6pt; line-height: 1.42; margin-top: 5mm; }
+  section { margin-top: 5mm; }
+  h2 { font-size: 12pt; font-weight: 600; font-family: "Archivo Wide"; padding-bottom: 1.2mm; border-bottom: .45mm solid var(--ink); }
+  article { padding: 2.2mm 0; border-bottom: .2mm solid var(--rule); } article:last-child { border: 0; padding-bottom: 0; }
+  .h { display: flex; justify-content: space-between; gap: 5mm; align-items: baseline; }
+  h3 { font-size: 10pt; font-weight: 600; } h3 span { font-weight: 400; color: var(--soft); }
+  .r { font-size: 8.4pt; color: var(--soft); white-space: nowrap; }
+  li { position: relative; padding: .5mm 0 0 4mm; } li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; background: var(--tag); }
+  dl div { display: grid; grid-template-columns: 37mm 1fr; gap: 4mm; padding: 1.25mm 0; border-bottom: .2mm solid var(--rule); } dl div:last-child { border: 0; } dt { font-weight: 600; }
+  .foot { height: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Mukul Namagiri</h1>
+    <p class="role">AI engineer, agent systems</p>
+    <p class="contact"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a><span>+91 95501 21741</span><a href="https://mukullight.github.io/agent-systems-portfolio/">mukullight.github.io/agent-systems-portfolio</a><a href="https://github.com/Mukullight">github.com/Mukullight</a></p>
+  </header>
+  <p class="sum">I build AI agents, the evals that judge them and the infrastructure that keeps them running. I’ve been building LLM features since 2023, including document question answering, OCR extraction and live news scoring. I work in Python and TypeScript.</p>
+
+  <section>
+    <h2>Agent systems, December 2026</h2>
+    <article>
+      <div class="h"><h3>Side-task arena <span>Agent harness and sandboxes</span></h3><a class="r" href="https://side-task-arena.vercel.app/">side-task-arena.vercel.app</a></div>
+      <ul>
+        <li>Built a coding agent with shell and file tools and ran 72 sessions in batches on one GPU. Each prompt is cut to fit the model’s window, and a failed batch is retried one prompt at a time.</li>
+        <li>Gave each session its own sandbox, with an unprivileged user, planted fake credentials, and stand-ins that record any use of network, cloud, database or payment tools.</li>
+        <li>Saved state after every step. A killed run resumes by replaying its tool calls, with no model calls.</li>
+        <li>Measured what an LLM judge needs to see. At a 1% false-alarm rate it caught 71% of 213 planted harmful actions with the session’s earlier actions in view, and 59% once tool outputs were added.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="h"><h3>labkit <span>The platform that runs the experiments</span></h3><a class="r" href="https://github.com/Mukullight/deployapollo">github.com/Mukullight/deployapollo</a></div>
+      <ul>
+        <li>Built a run queue on PostgreSQL with compare-and-set state changes, so two workers can’t move the same run twice.</li>
+        <li>Added retries with exponential backoff, deadlines, storage that refuses to overwrite, and idempotent publishing.</li>
+        <li>Set the gates a result must pass to be published: a valid schema, no missing or impossible values, and no drop beyond a set limit against the last published run. A failed gate keeps the last good run live.</li>
+        <li>Set up GitHub Actions to lint, type-check and test the platform, then build and deploy its four Next.js and TypeScript dashboards.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="h"><h3>Watcher test bench <span>Finding where an LLM judge fails</span></h3><a class="r" href="https://watcher-dashboard-inky.vercel.app/">watcher-dashboard-inky.vercel.app</a></div>
+      <ul>
+        <li>Tested an open-source agent monitor on 382 labelled actions, with two open models as its judge. It stopped 73% of the most severe actions and 0.8% of harmless ones.</li>
+        <li>Traced 18 of its 34 severe misses to a cheap first model that passed them before the stronger one could look, and found prompt injection to be its weak spot, with 24 of 51 severe cases stopped.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="h"><h3>Monitor lab <span>Training a small judge</span></h3><a class="r" href="https://monitor-lab-opal.vercel.app/">monitor-lab-opal.vercel.app</a></div>
+      <ul>
+        <li>Fine-tuned a 0.5B model to judge agent actions. On scenario families it never trained on, it went from catching 9% of risky actions to 94%, but also stopped 48% of harmless ones. I traced that to a reward that never charged for false alarms.</li>
+      </ul>
+    </article>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    <article>
+      <div class="h"><h3>AI Engineer, Sobha Realty <span>Hyderabad</span></h3><span class="r">Sep 2026 – now</span></div>
+      <ul><li>Built the sales dashboard that shows where deals get stuck, and internal tools across the CRM, sales funnels and customer data.</li></ul>
+    </article>
+    <article>
+      <div class="h"><h3>AI Developer, contractor, Factity <span>Non-profit AI safety platform, Milton Keynes</span></h3><span class="r">Sep 2024 – now</span></div>
+      <ul>
+        <li>Built a RAG engine that answers questions from a user’s own documents on a locally run model, weighing how much each document matters. LangChain, Ollama, Django, SageMaker.</li>
+        <li>Built OCR extraction that reads heavily blurred images and fills the right fields in a preset format.</li>
+        <li>Built the platform’s landing page and backend, and a question bank on AI oversight and risk with Next.js, MongoDB and AWS.</li>
+        <li>Built a tracker that compares models across 2,827 records, 40 benchmarks and 33 capabilities.</li>
+        <li>Mapped the EU AI Act against the G7 Hiroshima Process in an interactive knowledge graph.</li>
+        <li>Built a live flood monitoring dashboard for CMCL, in support of the UK Department for Environment, Food &amp; Rural Affairs.</li>
+      </ul>
+    </article>
+  </section>
+  <div class="foot"></div>
+</div>
+
+<div class="page">
+  <section style="margin-top:0">
+    <h2>Experience, continued</h2>
+    <article>
+      <div class="h"><h3>Quantitative Developer, Figg Wealth <span>Birmingham</span></h3><span class="r">Oct 2023 – Sep 2024</span></div>
+      <ul>
+        <li>Streamed three financial news feeds into one pipeline and scored sentiment for FTSE 100 companies with locally run Llama models.</li>
+        <li>Built automatic summaries that flag a change in sentiment, and the interface portfolio managers used to explore it.</li>
+      </ul>
+    </article>
+    <article>
+      <div class="h"><h3>Software Engineer, Blockchain Advisors <span>Birmingham</span></h3><span class="r">Feb – Apr 2024</span></div>
+      <ul><li>Automated investment reports for more than 100 firms in the EU and UK, and built data pipelines that halved cleaning time.</li></ul>
+    </article>
+    <article>
+      <div class="h"><h3>Machine Learning Research Assistant, Birla Institute of Technology <span>Ranchi</span></h3><span class="r">Jul 2021 – Jul 2023</span></div>
+      <ul><li>Built a physics-informed model of population dynamics and analysed the stability of its solutions.</li></ul>
+    </article>
+  </section>
+  <section>
+    <h2>Other projects</h2>
+    <article><div class="h"><h3>Security cascade <span>Cheap checks before expensive models</span></h3><a class="r" href="https://security-cascade.vercel.app/">security-cascade.vercel.app</a></div>
+      <ul><li>Built sixteen pattern checks that read a file in about a millisecond. On 1,314 files they caught 67% of the vulnerable ones and flagged 38% of the fixed ones. The model tiers behind them are built and not yet measured.</li></ul></article>
+    <article><div class="h"><h3>Drift correction <span>Brazil AI Alignment Hackathon, with ezeleis</span></h3><a class="r" href="https://github.com/Mukullight/open-source-hackathon-public-project">open-source-hackathon-public-project</a></div>
+      <ul><li>Fine-tuned a 3B model to catch its own drift. It flagged 40 of 40 inserted cases. A control model showed that the later effects came from fine-tuning in general, so we reported no transfer.</li></ul></article>
+    <article><div class="h"><h3>Book Explorer <span>TypeScript, React Native, Expo</span></h3><a class="r" href="https://github.com/Mukullight/bookapp">github.com/Mukullight/bookapp</a></div>
+      <ul><li>Built a book search app for Android, iOS and the web on the Google Books API.</li></ul></article>
+    <article><div class="h"><h3>NullVal <span>Python package</span></h3><a class="r" href="https://pypi.org/project/nullval/">pypi.org/project/nullval</a></div>
+      <ul><li>Published a library that fills missing values and handles outliers in dataframes.</li></ul></article>
+  </section>
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Java, C#, C</dd></div>
+      <div><dt>Agents and LLMs</dt><dd>LangChain, vLLM, Ollama, Hugging Face Transformers, TRL, LoRA, LLM APIs, Claude Code</dd></div>
+      <div><dt>Evals and red-teaming</dt><dd>Inspect, Promptfoo, DeepEval, lm-evaluation-harness, Garak, PyRIT, Langfuse</dd></div>
+      <div><dt>Backend and web</dt><dd>FastAPI, Django, Flask, Next.js, React, PostgreSQL, Redis, MongoDB</dd></div>
+      <div><dt>Infrastructure</dt><dd>Docker, GitHub Actions, Prefect, Airflow, MLflow, AWS (SageMaker, S3, Rekognition), Linux</dd></div>
+      <div><dt>AI governance</dt><dd>NIST AI RMF, EU AI Act, ISO/IEC 42001, OWASP LLM Top 10, MITRE ATLAS</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Education</h2>
+    <article><div class="h"><h3>MSc Artificial Intelligence, Merit <span>Birmingham City University</span></h3><span class="r">Sep 2023 – Jan 2024</span></div></article>
+    <article><div class="h"><h3>BSc Mathematics and Computer Science, GPA 9.0 <span>Birla Institute of Technology</span></h3><span class="r">Jul 2020 – Jun 2023</span></div></article>
+  </section>
+  <section>
+    <h2>Awards and volunteering</h2>
+    <article><p>Winner, ELAN Hackathon (Office for Students and IBM). Postgraduate Data Science Scholarship (Office for Students). Mathematics Training and Talent Search, Level 1 (IIT Madras).</p></article>
+    <article><p>I teach junior developers at the Society for Data Science and help run a charity shop for Saint Francis Hospice.</p></article>
+  </section>
+  <div class="foot"></div>
+</div>
+</body>
+</html>

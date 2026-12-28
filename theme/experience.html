@@ -1,0 +1,13 @@
+{% extends "main.html" %}
+{% block content %}
+{% set x = data.experience %}
+<section class="page-head"><div class="wrap"><h1>Experience</h1><p>Five years across LLM features, finance, data pipelines and research.</p></div></section>
+<section class="wrap block first">
+  {% for r in x.roles %}<article class="role"><div class="role-side"><img src="{{ ('images/logos/' ~ r.logo) | url }}" alt="" width="56" height="56"><p>{{ r.when }}<br>{{ r.place }}</p></div><div><h2>{{ r.title }}, {{ r.org }}</h2><ul>{% for p in r.points %}<li>{{ p }}</li>{% endfor %}</ul></div></article>
+  {% endfor %}
+</section>
+<section class="wrap block"><h2>Skills</h2><dl class="pairs">{% for s in x.skills %}<div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>{% endfor %}</dl></section>
+<section class="wrap block"><h2>Education</h2><dl class="pairs">{% for e in x.education %}<div><dt>{{ e[0] }}</dt><dd>{{ e[1] }}, {{ e[2] }}<br><span class="when">{{ e[3] }}</span></dd></div>{% endfor %}</dl></section>
+<section class="wrap block"><h2>Awards</h2><dl class="pairs">{% for a in x.awards %}<div><dt>{% if a|length == 3 %}{{ a[0] }}, {{ a[1] }}{% else %}{{ a[0] }}{% endif %}</dt><dd>{{ a[-1] }}</dd></div>{% endfor %}</dl></section>
+<section class="wrap block"><h2>Volunteering</h2><dl class="pairs">{% for v in x.volunteering %}<div><dt>{{ v[0] }}</dt><dd>{{ v[1] }}<br><span class="when">{{ v[2] }}</span></dd></div>{% endfor %}</dl></section>
+{% endblock %}

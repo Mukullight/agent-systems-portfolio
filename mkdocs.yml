@@ -1,0 +1,30 @@
+site_name: Mukul Namagiri
+site_description: AI engineer. Agent harnesses, evals for LLM judges, and the infrastructure that keeps both running.
+site_author: Mukul Namagiri
+site_url: https://mukullight.github.io/agent-systems-portfolio/
+use_directory_urls: true
+
+theme:
+  name: null
+  custom_dir: theme
+
+hooks:
+  - hooks.py        # loads data/*.yml for the templates and colours the code excerpts
+watch:
+  - theme
+  - data
+plugins: []
+
+extra:
+  email: mukul.namagiri.pm@gmail.com
+  phone: "+91 95501 21741"
+  cv: assets/Mukul_Namagiri_CV.pdf
+  github: https://github.com/Mukullight
+  linkedin: https://www.linkedin.com/in/mukul-namagiri-434427190/
+  source: https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/
+
+nav:
+  - Home: index.md
+  - Work: work.md
+  - Experience: experience.md
+  - Writing: writing.md

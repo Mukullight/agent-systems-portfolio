@@ -1,0 +1,58 @@
+{% extends "main.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Mukul Namagiri builds AI agents, the evals that judge them and the systems that keep them running.</h1>
+    <div class="hero-side">
+      <p>I’m an AI engineer. I’ve been building LLM features since 2023, from document question answering to live news scoring. Most recently I built an agent harness, tested LLM judges on labelled agent actions, and wrote the platform that runs it all.</p>
+      <p class="actions"><a class="btn" href="{{ config.extra.cv | url }}">Download CV</a><a class="btn line" href="{{ 'work/' | url }}">See the work</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="trace" aria-labelledby="trace-h">
+  <div class="wrap">
+    <div class="head"><h2 id="trace-h">One step of my agent</h2><p>Side-task arena puts a 7B coding model to work in six small repositories. This is what happens each time it takes a step, with the code that does it.</p></div>
+    <div class="tracer">
+      <div class="stages" role="tablist" aria-label="Stages of one agent step" aria-orientation="vertical">
+        {% for s in data.steps %}<button role="tab" id="tab-{{ loop.index }}" aria-controls="stage-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><i>{{ loop.index }}</i>{{ s.name }}</button>
+        {% endfor %}
+      </div>
+      <div class="panels">
+        {% for s in data.steps %}<article role="tabpanel" id="stage-{{ loop.index }}" aria-labelledby="tab-{{ loop.index }}" class="panel{{ ' on' if loop.first }}">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.text }}</p>
+          <pre tabindex="0"><code>{{ s.code | python }}</code></pre>
+          <a class="src" href="{{ config.extra.source }}{{ s.source }}">{{ s.file }} on GitHub</a>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Agent systems</h2>
+  <ul class="index">
+    {% for w in data.work.systems %}<li><a href="{{ 'work/' | url }}#{{ w.id }}"><h3>{{ w.title }}</h3><span class="area">{{ w.area }}</span><p>{{ w.line }}</p></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap block">
+  <h2>LLM features I’ve built at work</h2>
+  <div class="three">
+    {% for f in data.work.features %}<article><h3>{{ f.title }}</h3><p class="where">{{ f.where }}</p><p>{{ f.text }}</p><p class="stack">{{ f.stack }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Experience</h2>
+  <ul class="jobs">
+    {% for r in data.experience.roles %}<li><span class="when">{{ r.when }}</span><div><h3>{{ r.title }}, {{ r.org }}</h3><p>{{ r.summary }}</p></div></li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ 'experience/' | url }}">Full experience, education and skills</a></p>
+</section>
+{% endblock %}
