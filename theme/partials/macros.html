@@ -10,21 +10,17 @@
 </div>
 {% endmacro %}
 
-{% macro page_head(title, text) %}
+{# Head of every inner page. Front matter: lead, and optionally heading and jump ([label, id] links). #}
+{% macro page_head() %}{% set h = page.meta.heading or page.title %}
 <section class="page-head scene">
   <div class="sky"></div><div class="clouds"></div>
-  <div class="wrap"><h1>{{ title }}</h1><p>{{ text }}</p></div>
-  <div class="water">{{ sea('surf', light=false) }}</div>
-</section>
-{% endmacro %}
-
-{% macro features(items) %}
-<section class="wrap block">
-  <h2>LLM features I’ve built at work</h2>
-  <div class="three">
-    {% for f in items %}<article><h3>{{ f.title }}</h3><p class="where">{{ f.where }}</p><p>{{ f.text }}</p><p class="stack">{{ f.stack }}</p></article>
-    {% endfor %}
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ nav.homepage.url | url }}">Home</a>{% if page.parent %}<span>{{ page.parent.title }}</span>{% endif %}</p>
+    <h1{% if h | length > 12 %} class="long"{% endif %}>{{ h | e }}</h1><p class="lead">{{ page.meta.lead }}</p>
+    {% if page.meta.jump %}<p class="jump">{% for j in page.meta.jump %}<a href="#{{ j[1] }}">{{ j[0] | e }}</a>{% endfor %}</p>{% endif %}
+    {{ caller() if caller }}
   </div>
+  <div class="water">{{ sea('surf', light=false) }}</div>
 </section>
 {% endmacro %}
 

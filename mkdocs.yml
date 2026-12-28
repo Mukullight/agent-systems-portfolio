@@ -9,7 +9,7 @@ theme:
   custom_dir: theme
 
 hooks:
-  - hooks.py        # loads data/*.yml for the templates and colours the code excerpts
+  - hooks.py        # loads data/*.yml for the templates
 watch:
   - theme
   - data
@@ -21,10 +21,18 @@ extra:
   cv: assets/Mukul_Namagiri_CV.pdf
   github: https://github.com/Mukullight
   linkedin: https://www.linkedin.com/in/mukul-namagiri-434427190/
+  x: https://x.com/MNamagiri66052
+  location: Nellore, Andhra Pradesh, India
   source: https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/
 
 nav:
   - Home: index.md
-  - Work: work.md
-  - Experience: experience.md
-  - Writing: writing.md
+  - About:
+      - Cover letter: about_me/me.md
+      - Education: about_me/education.md
+      - Experience: about_me/work_exp.md
+      - Technical skills: software/skills.md
+  - Work:
+      - Research & projects: research/research.md
+      - Bookshelf: software/books.md
+  - Blog: blog.md

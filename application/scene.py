@@ -478,7 +478,104 @@ def gates():
     save('gates', s.rgb)
 
 
-ALL = {f.__name__: f for f in (sky, dawn, clouds, waves, rain, night, frame, things, arena, harbour, two_lights, lantern, gates)}
+# ---------- the six steps on the home page: dark sky above for the words, the picture below ----------
+def step_scene(seed):
+    s, lay = scene(1100, 860, seed, sea=.76, top=1.0, mid=.985, low=.46)
+    lay(610, WAVES[1], .55, .72, 1, .3)
+    return s, lay
+
+
+def step_1():                               # fit the context: cargo goes over the side
+    s, lay = step_scene(501)
+    s.paste(boat(), 610, 372, .37)
+    lay(690, WAVES[2], .70, .88, 2, .5)
+    for x, y, r, tilt, colour in ((500, 628, 46, .30, PAPER), (352, 676, 52, -.22, PAPER), (180, 650, 42, .5, MIST)):
+        box = [(x + r * (a * np.cos(tilt) - b * np.sin(tilt)), y + r * (a * np.sin(tilt) + b * np.cos(tilt))) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        s.shape(box, colour, rough=3, curve=False)
+        for i in range(4):
+            s.stroke([box[i], box[(i + 1) % 4]], 9, dry=.2, taper=(.02, .05))
+        s.stroke([box[0], box[2]], 8, dry=.3)
+        s.stroke([box[1], box[3]], 8, dry=.3)
+    lay(764, WAVES[4], .9, 1, 3, .8)
+    save('step-1', s.rgb)
+
+
+def step_2():                               # call the model: every session goes out together
+    s, lay = step_scene(511)
+    for x, y, k in ((90, 500, .15), (300, 488, .17), (530, 484, .18), (770, 492, .16)):
+        s.paste(boat(), x, y, k, .25)
+    lay(676, WAVES[2], .70, .88, 2, .5)
+    for x, y, k in ((160, 492, .27), (460, 470, .30), (770, 484, .28)):
+        s.paste(boat(), x, y, k)
+    lay(764, WAVES[4], .9, 1, 3, .8)
+    save('step-2', s.rgb)
+
+
+def step_3():                               # read the tool call: a line of flags, and the last one counts
+    s, lay = step_scene(521)
+    s.stroke([(120, 800), (126, 560), (118, 396)], 20, MIST, dry=.2)
+    s.stroke([(985, 800), (978, 560), (988, 396)], 20, MIST, dry=.2)
+    x = np.linspace(136, 972, 8)
+    rope = lambda v: 424 + 58 * (1 - ((v - 554) / 418) ** 2)
+    for i in range(7):
+        a, b = x[i] + 8, x[i + 1] - 8
+        last = i == 6
+        s.shape([(a, rope(a)), (b, rope(b)), ((a + b) / 2 + 12, (rope(a) + rope(b)) / 2 + 128)], RED if last else (PAPER if i % 2 else MIST), rough=4, dry=.25, curve=False, alpha=1 if last else .78)
+    s.stroke([(v, rope(v)) for v in np.linspace(124, 982, 7)], 7, PAPER, dry=.15, taper=(.01, .01))
+    lay(690, WAVES[2], .70, .88, 2, .5)
+    lay(764, WAVES[4], .9, 1, 3, .8)
+    save('step-3', s.rgb)
+
+
+def step_4():                               # run it in the sandbox: a boat in a bottle
+    s, lay = step_scene(531)
+    glass = [(190, 470), (300, 424), (640, 420), (742, 458), (806, 520), (930, 526), (930, 612), (806, 618), (742, 684), (640, 716), (300, 712), (190, 668), (164, 570)]
+    s.shape(glass, STORM, rough=3, alpha=.55)
+    s.paste(boat(), 288, 430, .27)
+    s.shape([(178, 630), (300, 618), (450, 634), (600, 614), (764, 634), (740, 682), (640, 712), (300, 708), (194, 668)], INK, rough=4, dry=.3, alpha=.9)
+    s.stroke([(178, 630), (300, 618), (450, 634), (600, 614), (764, 634)], 9, MIST, dry=.4)
+    s.stroke(glass + glass[:1], 13, PAPER, dry=.22, taper=(.01, .01))
+    s.stroke([(250, 470), (400, 448), (600, 450)], 12, PAPER, dry=.6, alpha=.8)
+    s.shape([(926, 520), (1000, 528), (1000, 610), (926, 618)], RED, rough=4, dry=.15, curve=False)
+    lay(742, WAVES[2], .72, .9, 2, .5)
+    lay(800, WAVES[4], .9, 1, 3, .8)
+    save('step-4', s.rgb)
+
+
+def step_5():                               # save the state: drop anchor
+    s, lay = step_scene(541)
+    lay(700, WAVES[2], .74, .9, 2, .5)
+    links = spline([(1120, 392), (960, 470), (800, 440), (640, 448)], n=17)
+    for i, (x, y) in enumerate(links):
+        d = links[min(i + 1, 16)] - links[max(i - 1, 0)]
+        t = np.arctan2(d[1], d[0])
+        w, h = (25, 13) if i % 2 else (25, 4)
+        ring = [(x + w * np.cos(a) * np.cos(t) - h * np.sin(a) * np.sin(t), y + w * np.cos(a) * np.sin(t) + h * np.sin(a) * np.cos(t)) for a in np.linspace(0, 2 * np.pi, 12)]
+        s.stroke(ring, 8, PAPER, dry=.1, taper=(.01, .01))
+    s.stroke([(618 + 30 * np.cos(a), 448 + 30 * np.sin(a)) for a in np.linspace(0, 6.28, 14)], 13, PAPER, dry=.1, taper=(.01, .01))
+    s.stroke([(600, 474), (556, 600), (508, 742)], 34, PAPER, dry=.18, taper=(.02, .02))
+    s.stroke([(490, 482), (580, 520), (676, 548)], 24, RED, dry=.2, taper=(.02, .02))
+    s.stroke([(322, 600), (380, 716), (506, 752), (640, 740), (738, 668)], 34, PAPER, dry=.2, taper=(.04, .04))
+    s.shape([(300, 566), (372, 616), (318, 662)], PAPER, rough=4, curve=False)
+    s.shape([(768, 640), (690, 664), (742, 722)], PAPER, rough=4, curve=False)
+    lay(790, WAVES[4], .9, 1, 3, .8)
+    save('step-5', s.rgb)
+
+
+def step_6():                               # judge the action: the light finds the boat
+    s, lay = step_scene(551)
+    s.beam(924, 448, 60, 640, .15, .72)
+    s.paste(lighthouse(), 780, 364, .32)
+    for x, y, k in ((90, 548, .11), (600, 552, .11)):
+        s.paste(boat(), x, y, k, .55)
+    lay(690, WAVES[2], .70, .88, 2, .5)
+    s.paste(boat(), 280, 430, .33)
+    lay(764, WAVES[4], .9, 1, 3, .8)
+    save('step-6', s.rgb)
+
+
+ALL = {f.__name__: f for f in (sky, dawn, clouds, waves, rain, night, frame, things, arena, harbour, two_lights, lantern, gates,
+                               step_1, step_2, step_3, step_4, step_5, step_6)}
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or ALL:

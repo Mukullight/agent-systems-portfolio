@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set title = config.site_name ~ ', AI engineer' if page.is_homepage else page.title ~ ' · ' ~ config.site_name %}
+  {%- set title = config.site_name ~ ', AI engineer' if page.is_homepage else (page.title | e) ~ ' · ' ~ config.site_name %}
   <title>{{ title }}</title>
   <meta name="description" content="{{ config.site_description }}">
   <meta name="theme-color" content="#12171A">
@@ -24,23 +24,37 @@
 <body class="{{ 'home' if page.is_homepage else 'inner' }}">
 {% import "partials/macros.html" as ui with context %}
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="name" href="{{ nav.homepage.url | url }}"{% if page.is_homepage %} aria-label="Mukul Namagiri, home"{% endif %}><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="sail" d="M14 3c5 2 10 5 12 9l-1 9-14 1C9 15 10 8 14 3Z"/><path class="hull" d="M3 22c8 3 17 3 26-2-2 6-7 9-13 9S5 27 3 22Z"/></svg>{% if not page.is_homepage %}<span>Mukul Namagiri</span>{% endif %}</a>
-    <nav aria-label="Pages">
-      {% for item in nav if not item.is_homepage %}<a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
-      {% endfor %}<a href="{{ config.extra.cv | url }}">CV</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <noscript><a class="burger" href="#site-links">Menu</a></noscript>
+    <nav id="menu" aria-label="Pages">
+      {% for item in nav %}{% if item.children %}<div class="group{{ ' here' if item.active }}">
+        <button type="button" aria-expanded="false" aria-controls="menu-{{ loop.index }}">{{ item.title }}<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="drop" id="menu-{{ loop.index }}" data-title="{{ item.title }}">{% for c in item.children %}<a href="{{ c.url | url }}"{% if c.active %} aria-current="page"{% endif %}>{{ c.title | e }}</a>{% endfor %}</div>
+      </div>
+      {% else %}<a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endif %}{% endfor %}<a class="gh" href="{{ config.extra.github }}">GitHub</a>
+      <a class="btn" href="{{ config.extra.cv | url }}" download>Download CV</a>
     </nav>
   </div>
 </header>
 <main id="main">{% block content %}{% endblock %}</main>
 <footer class="scene">
   <div class="wrap dawn-text">
-    <h2>Get in touch</h2>
-    <p class="mail"><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></p>
+    <h2>Let’s connect</h2>
+    <p class="actions"><a class="btn dark" href="{{ config.extra.cv | url }}" download>Download CV</a><a class="btn edge" href="mailto:{{ config.extra.email }}">Email</a><a class="btn edge" href="{{ config.extra.linkedin }}">LinkedIn</a><a class="btn edge" href="{{ config.extra.github }}">GitHub</a><a class="btn edge" href="{{ config.extra.x }}">X</a></p>
   </div>
   <div class="water">{{ ui.sea('wave-4', 'boat-dawn', light=false) }}
-    <p class="wrap foot-links"><a href="{{ config.extra.cv | url }}">CV (PDF)</a><a href="{{ config.extra.github }}">GitHub</a><a href="{{ config.extra.linkedin }}">LinkedIn</a><button type="button" class="calm" aria-pressed="false">Pause the sea</button></p>
+    <div class="wrap foot" id="site-links">
+      <div class="cols">
+        {% for item in nav if item.children %}<div><h3>{{ item.title }}</h3>{% for c in item.children %}<a href="{{ c.url | url }}">{{ c.title | e }}</a>{% endfor %}{% if loop.last %}{% for i in nav if not i.children and not i.is_homepage %}<a href="{{ i.url | url }}">{{ i.title }}</a>{% endfor %}{% endif %}</div>
+        {% endfor %}<div><h3>Contact</h3><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a><a href="tel:{{ config.extra.phone | replace(' ', '') }}">{{ config.extra.phone }}</a><span>{{ config.extra.location }}</span></div>
+      </div>
+      <p class="word" aria-hidden="true">Mukul Namagiri</p>
+      <p class="base"><span>© {{ build_date_utc.strftime('%Y') }} Mukul Namagiri</span><button type="button" class="calm">Pause the sea</button><a href="#top">Back to top</a></p>
+    </div>
   </div>
 </footer>
 <script src="{{ 'assets/site.js' | url }}" defer></script>

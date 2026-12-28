@@ -1,0 +1,31 @@
+{% extends "main.html" %}
+{% block content %}
+{% import "partials/macros.html" as ui with context %}
+{% set sections = [
+  ('research', 'Research', 'Featured research', 'Interpretability experiments, paper replications, a toy model and a policy knowledge graph.'),
+  ('dashboards', 'Dashboards', 'Monitoring dashboards', 'Four live dashboards that test ways to catch harmful actions by AI coding agents.'),
+  ('foundations', 'Foundations', 'Foundations', 'Introductory theory from the mathematical subjects behind machine learning, written for practitioners.'),
+  ('techniques', 'Techniques', 'Techniques', 'Methods for more robust training and a closer look at how models reason.'),
+  ('essays', 'Essays', 'Essays', 'Policy, diplomacy, thought experiments, short stories and satire.'),
+  ('wip', 'In progress', 'Still in progress', 'Projects I’m still working on.')] %}
+{% call ui.page_head() %}
+<div class="filters" role="group" aria-label="Show">
+  <button type="button" data-filter="all" aria-pressed="true">All <span>{{ data.writing | length }}</span></button>
+  {% for id, short, name, text in sections %}<button type="button" data-filter="{{ id }}" aria-pressed="false">{{ short }} <span>{{ data.writing | selectattr('section', 'equalto', id) | list | length }}</span></button>
+  {% endfor %}
+</div>
+{% endcall %}
+<div class="posts">
+{% for id, short, name, text in sections %}
+<section class="section" id="{{ id }}">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2">{{ name }}</h2></div><p class="side">{{ text }}</p></div>
+    <div class="post-grid {{ id }}">
+      {% for w in data.writing if w.section == id %}<a class="post" href="{{ w.url }}"><span class="art"><img src="{{ ('images/writing/' ~ w.image) | url }}" width="960" height="600" alt="" loading="lazy"></span><span class="post-body"><span class="tag">{{ w.tag }}</span><h3>{{ w.title }}</h3><span class="t">{{ w.text }}</span></span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

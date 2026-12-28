@@ -2,22 +2,25 @@
 
 Live site: https://mukullight.github.io/agent-systems-portfolio/
 
-A portfolio and CV focused on AI agents, evals and reliability, drawn as an ink-wash sea: the agents are boats and the judges are lighthouses.
+A portfolio and CV focused on AI agents, evals and reliability, drawn as an ink-wash sea: the agents are boats and the judges are lighthouses. The pages, menus and CV layout follow [aestudio_application](https://github.com/Mukullight/aestudio_application).
 
 ```
 pip install -r requirements.txt
 mkdocs serve                    # preview at http://127.0.0.1:8000/agent-systems-portfolio/
 python3 application/build.py    # rebuild the CV PDF and the link preview image (needs google-chrome and ImageMagick)
+python3 application/cover_letter.py   # rebuild the cover letter PDF from its page (needs google-chrome)
 python3 application/scene.py    # repaint the sea, boats and panels (needs numpy, scipy, pycairo and Pillow)
 mkdocs gh-deploy                # publish to the gh-pages branch
 ```
 
 | File | Used for |
 | --- | --- |
-| `data/work.yml` | Projects, on the Work and home pages |
-| `data/steps.yml` | The traced agent step on the home page |
-| `data/experience.yml` | Roles, skills, education, awards |
-| `data/writing.yml` | Writing |
+| `docs/about_me/`, `docs/software/skills.md`, `docs/research/research.md` | Cover letter, education, experience, skills, projects and papers |
+| `data/work.yml` | The agent systems, on Research & projects and the home page |
+| `data/steps.yml` | The six steps of the agent on the home page |
+| `data/ticker.yml` | The moving row of logos on the home page |
+| `data/books.yml` | Bookshelf |
+| `data/writing.yml` | Blog |
 | `application/cv.html` | The CV, which has its own text |
 
 Templates are in `theme/`, styles in `docs/assets/site.css`, the moving sea in `docs/assets/site.js`.

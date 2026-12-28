@@ -1,0 +1,6 @@
+{% extends "main.html" %}
+{% block content %}
+{% import "partials/macros.html" as ui with context %}
+{{ ui.page_head() }}
+{{ page.content }}
+{% endblock %}

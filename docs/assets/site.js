@@ -97,6 +97,34 @@ reduced.addEventListener('change', setSea);
 measure();
 setSea();
 
+// ---------- Menus ----------
+const top_ = document.querySelector('.top');
+const burger = top_.querySelector('button.burger');
+const groups = [...top_.querySelectorAll('.group')];
+const openGroup = target => groups.forEach(g => {
+  const on = g === target;
+  g.classList.toggle('open', on);
+  g.querySelector('button').setAttribute('aria-expanded', on);
+});
+const openMenu = on => {
+  top_.classList.toggle('open', on);
+  burger.setAttribute('aria-expanded', on);
+  burger.textContent = on ? 'Close' : 'Menu';
+};
+burger.addEventListener('click', () => openMenu(!top_.classList.contains('open')));
+groups.forEach(g => {
+  g.querySelector('button').addEventListener('click', () => openGroup(g.classList.contains('open') ? null : g));
+  g.addEventListener('focusout', e => { if (!g.contains(e.relatedTarget)) openGroup(null); });
+});
+document.addEventListener('click', e => { if (!e.target.closest('.group')) openGroup(null); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const open = groups.find(g => g.classList.contains('open'));
+  if (open) { openGroup(null); open.querySelector('button').focus(); }
+  if (top_.classList.contains('open')) { openMenu(false); burger.focus(); }
+});
+matchMedia('(min-width: 901px)').addEventListener('change', () => openMenu(false));
+
 // ---------- One step of the agent: opening a strip closes the others ----------
 const strips = [...document.querySelectorAll('.strip')];
 strips.forEach((strip, i) => {
@@ -133,4 +161,36 @@ if (fleet) {
   const options = [...document.querySelectorAll('[name=sees]')];
   options.forEach(o => o.addEventListener('change', () => show(+o.value)));
   show(+options.find(o => o.checked).value);
+}
+
+// ---------- Blog: show one kind of piece ----------
+const filters = [...document.querySelectorAll('[data-filter]')];
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.querySelectorAll('.posts .section').forEach(s => { s.hidden = ![s.id, 'all'].includes(button.dataset.filter); });
+  measure();
+}));
+
+// ---------- Bookshelf: covers open larger ----------
+const box = document.querySelector('.lightbox');
+if (box) {
+  const covers = [...document.querySelectorAll('.cover')];
+  let at = 0;
+  const show = n => {
+    at = (n + covers.length) % covers.length;
+    const [title, author] = ['b', 'small'].map(q => covers[at].querySelector(q).textContent);
+    box.querySelector('img').src = covers[at].href;
+    box.querySelector('img').alt = `Cover of ${title}`;
+    const by = document.createElement('small');
+    by.textContent = author;
+    box.querySelector('figcaption').replaceChildren(title, by);
+  };
+  covers.forEach((c, n) => c.addEventListener('click', e => { e.preventDefault(); show(n); box.showModal(); }));
+  box.querySelector('.prev').addEventListener('click', () => show(at - 1));
+  box.querySelector('.next').addEventListener('click', () => show(at + 1));
+  box.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) show(at + step);
+  });
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
 }

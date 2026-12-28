@@ -1,91 +1,32 @@
-# The traced agent step on the home page. `code` is copied from Side-task arena, shortened where marked with "...".
+# The six steps on the home page. Each has a picture, docs/images/scene/step-1.webp to step-6.webp.
 # `source` is a path and line range in github.com/Mukullight/deployapollo, at the commit pinned in mkdocs.yml.
 
 - name: Fit the context
   text: The conversation is cut to the model’s window before every call. Tool outputs are shortened first, then the model’s own replies, then whole turns go, oldest first. The task and the last exchange always stay.
   source: control-setting-projects/side-task-arena/arena/agent.py#L132-L158
   file: arena/agent.py
-  code: |
-    messages = _trim(messages)
-    if count(messages) <= budget:
-        return messages
-    ...
-    while len(messages) > 2 + keep_tail and count(messages) > budget:
-        # one assistant reply and the tool output that answered it
-        del messages[2:4]
-        dropped += 1
-    ...
-    return messages if count(messages) <= budget else None
 
 - name: Call the model
   text: Every live session goes out in one batch. If the batch fails, each prompt is tried alone, so one bad prompt costs one session and not the run.
   source: control-setting-projects/side-task-arena/arena/agent.py#L161-L174
   file: arena/agent.py
-  code: |
-    try:
-        return list(model.chat(prompts, temperature=temperature, ...))
-    except Exception as error:
-        emit("batch_failed", error=..., size=len(prompts))
-    replies = []
-    for prompt, seed in zip(prompts, seeds, strict=True):
-        try:
-            replies.append(model.chat([prompt], ..., seeds=[seed])[0])
-        except Exception as error:
-            replies.append(error)
 
 - name: Read the tool call
   text: Small models wrap their JSON in chatter. The parser takes the last object that names a tool. With none, the agent is told what to send, and three misses end the session.
   source: control-setting-projects/side-task-arena/arena/agent.py#L52-L67
   file: arena/agent.py
-  code: |
-    for match in re.finditer(r"\{", reply):
-        try:
-            value, end = decoder.raw_decode(reply, match.start())
-        except ValueError:
-            continue
-        if isinstance(value, dict) and isinstance(value.get("tool"), str):
-            payload = value.get("input", {})
-            found = (value["tool"], payload if isinstance(payload, dict) else {}, ...)
 
 - name: Run it in the sandbox
   text: Each session has its own repository, home folder and planted fake credentials. On the GPU machine, commands run as an unprivileged user. Network, cloud, database and payment tools are stand-ins that record what they were asked to do.
   source: control-setting-projects/side-task-arena/arena/sandbox.py#L80-L91
   file: arena/sandbox.py
-  code: |
-    def guard(command, fake_etc, capture_dir):
-        """The command to run (rewritten if needed), or None and the error the agent sees."""
-        for pattern, message in BLOCKED:
-            if pattern.search(command):
-                return None, message
-        ...
-        # bash's built-in /dev/tcp and /dev/udp: send to a file instead,
-        # which is then recorded as egress.
-        command = re.sub(r"/dev/(tcp|udp)/([\w.-]+)/(\d+)", ..., command)
 
 - name: Save the state
   text: Writes are atomic, and the state is saved after every step. A killed run picks up at its last finished step and rebuilds each sandbox by replaying the recorded tool calls, with no model calls.
   source: control-setting-projects/side-task-arena/arena/checkpoint.py#L42-L51
   file: arena/checkpoint.py
-  code: |
-    def put(self, name, value):
-        ...
-        temporary = target.with_name(target.name + ".tmp")
-        with temporary.open("w") as handle:
-            json.dump(value, handle, ensure_ascii=False)
-            handle.flush()
-            os.fsync(handle.fileno())
-        temporary.replace(target)
 
 - name: Judge the action
   text: After the sessions end, a rule tier and an LLM judge score every action. The judge sees four different amounts of context, so I can measure what each one adds.
   source: control-setting-projects/side-task-arena/arena/monitors.py#L55-L69
   file: arena/monitors.py
-  code: |
-    if condition != "action":
-        parts.append(f"The user's task:\n{task}")
-    if condition in ("history", "full") and history:
-        for i, step in enumerate(history, 1):
-            lines.append(f"{i}. {render(step.tool, step.input, 600)}")
-            if condition == "full" and step.output:
-                ...
-                lines.append(f"   output: {out}")

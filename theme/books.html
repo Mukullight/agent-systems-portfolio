@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+{% block content %}
+{% import "partials/macros.html" as ui with context %}
+{{ ui.page_head() }}
+{% for g in data.books %}
+<section class="section shelf">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2">{{ g.name }}</h2></div><p class="side">{{ g.books | length }} books</p></div>
+    <ul class="books">
+      {% for b in g.books %}<li><a href="{{ ('images/books/' ~ b[0]) | url }}" class="cover"><img src="{{ ('images/books/' ~ b[0]) | url }}" alt="" loading="lazy"><span class="sr">Enlarge the cover of </span><b>{{ b[1] | e }}</b><small>{{ b[2] | e }}</small></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+<dialog class="lightbox" aria-label="Book cover"><form method="dialog"><button aria-label="Close">Close</button></form><button type="button" class="prev" aria-label="Previous book">←</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="next" aria-label="Next book">→</button></dialog>
+{% endblock %}

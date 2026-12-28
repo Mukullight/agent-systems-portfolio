@@ -7,21 +7,26 @@
   <div class="water">{{ ui.sea() }}
     <div class="wrap deck">
       <p>I’m an AI engineer. I’ve been building LLM features since 2023, from document question answering to live news scoring. Most recently I built an agent harness, tested LLM judges on labelled agent actions, and wrote the platform that runs it all.</p>
-      <p class="actions"><a class="btn" href="{{ config.extra.cv | url }}">Download CV</a><a class="btn line" href="{{ 'work/' | url }}">See the work</a><button type="button" class="calm" aria-pressed="false">Pause the sea</button></p>
+      <p class="actions"><a class="btn" href="{{ config.extra.cv | url }}" download>Download CV</a><a class="btn line" href="{{ 'research/research/' | url }}">Research &amp; projects</a><button type="button" class="calm">Pause the sea</button></p>
     </div>
   </div>
 </section>
 
+<section class="ticker" aria-label="Places I’ve worked and studied, and tools I use">
+  <div class="track">{% for copy in range(2) %}<ul{% if copy %} aria-hidden="true"{% endif %}>
+    {% for img, name, kind in data.ticker %}<li><span class="crate"><img src="{{ ('images/' ~ img) | url }}" alt="" loading="lazy"></span><span>{% if kind %}<small>{{ kind }}</small>{% endif %}{{ name }}</span></li>
+    {% endfor %}</ul>{% endfor %}</div>
+</section>
+
 <section class="trace" aria-labelledby="trace-h">
   <div class="wrap">
-    <div class="head"><h2 id="trace-h">One step of my agent</h2><p>Side-task arena puts a 7B coding model to work in six small repositories. This is what happens each time it takes a step, with the code that does it.</p></div>
+    <div class="head"><h2 id="trace-h">One step of my agent</h2><p>Side-task arena puts a 7B coding model to work in six small repositories. This is what happens each time it takes a step.</p></div>
     <div class="strips">
-      {% for s in data.steps %}<article class="strip{{ ' on' if loop.first }}" style="--at:{{ (loop.index0 * 100 / (data.steps | length - 1)) | round(1) }}%">
+      {% for s in data.steps %}<article class="strip{{ ' on' if loop.first }}">
         <h3><button type="button" id="step-{{ loop.index }}" aria-controls="stage-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}"><i>{{ loop.index }}</i><span>{{ s.name }}</span></button></h3>
         <div class="stage" id="stage-{{ loop.index }}" role="region" aria-labelledby="step-{{ loop.index }}"><div>
           <p>{{ s.text }}</p>
-          <pre tabindex="0"><code>{{ s.code | python }}</code></pre>
-          <a class="src" href="{{ config.extra.source }}{{ s.source }}">{{ s.file }} on GitHub</a>
+          <a class="src" href="{{ config.extra.source }}{{ s.source }}">See it on GitHub<span class="sr">: {{ s.name }}</span></a>
         </div></div>
       </article>
       {% endfor %}
@@ -42,7 +47,7 @@
       {% for r in arena.table.rows %}<label><input type="radio" name="sees" value="{{ r[1] | replace('%', '') }}"{% if loop.first %} checked{% endif %}><span>{{ r[0] }}</span><b>{{ r[1] }}</b><i style="--p:{{ r[1] | replace('%', '') }}"></i></label>
       {% endfor %}
     </fieldset>
-    <p class="source">Measured in <a href="{{ 'work/' | url }}#side-task-arena">Side-task arena</a>. More context helped, until the judge was shown tool outputs.</p>
+    <p class="source">Measured in <a href="{{ 'research/research/' | url }}#side-task-arena">Side-task arena</a>. More context helped, until the judge was shown tool outputs.</p>
   </div>
   <svg width="0" height="0" aria-hidden="true"><symbol id="skiff" viewBox="0 0 40 36"><path class="s" d="M18 2c7 3 12 7 14 11l-1 9-17 1C12 15 14 7 18 2Z"/><path class="h" d="M2 25c12 3 25 3 36-3-3 8-9 12-17 12S5 32 2 25Z"/></symbol></svg>
 </section>
@@ -52,20 +57,26 @@
   <div class="wrap">
     <h2>Agent systems</h2>
     <ul class="page">
-      {% for w in data.work.systems %}<li><a href="{{ 'work/' | url }}#{{ w.id }}"><span class="art">{{ ui.panel(w.id) }}</span><div class="caption"><h3>{{ w.title }}</h3><span class="area">{{ w.area }}</span><p>{{ w.line }}</p></div></a></li>
+      {% for w in data.work.systems %}<li><a href="{{ 'research/research/' | url }}#{{ w.id }}"><span class="art">{{ ui.panel(w.id) }}</span><div class="caption"><h3>{{ w.title }}</h3><span class="area">{{ w.area }}</span><p>{{ w.line }}</p></div></a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-{{ ui.features(data.work.features) }}
-
-<section class="wrap block">
-  <h2>Experience</h2>
-  <ul class="jobs">
-    {% for r in data.experience.roles %}<li><span class="when">{{ r.when }}</span><h3>{{ r.org }}<small>{{ r.title }}</small></h3><p>{{ r.summary }}</p></li>
-    {% endfor %}
-  </ul>
-  <p class="more"><a class="btn dark" href="{{ 'experience/' | url }}">Full experience, education and skills</a></p>
+<section class="section more">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2">More about me</h2></div><p class="side">Background, experience, research and things I’ve built and read.</p></div>
+    <nav class="index" aria-label="Portfolio pages">
+      {% for url, name, text in [
+        ('about_me/me/', 'Cover letter', 'Why I work on AI safety, and what I’ve done'),
+        ('about_me/education/', 'Education', 'MSc AI (BCU), BSc Maths and CS (BIT), awards'),
+        ('about_me/work_exp/', 'Experience', 'Sobha Realty, Factity, Figg Wealth, volunteering'),
+        ('software/skills/', 'Technical skills', 'MLOps, AI safety toolkit, technical sales'),
+        ('research/research/', 'Research & projects', 'Agent systems, projects, open source and papers'),
+        ('software/books/', 'Bookshelf', 'Books I’ve read'),
+        ('blog/', 'Blog', 'Research, foundations and essays I’m proud of')] %}<a href="{{ url | url }}"><b>{{ name | e }}</b><span>{{ text }}</span></a>
+      {% endfor %}
+    </nav>
+  </div>
 </section>
 {% endblock %}
