@@ -136,7 +136,7 @@ lead: "Things I’ve built, then my research and publications."
     </article>
 
     <article class="project">
-      <a class="project-media" href="https://github.com/Mukullight/bookapp"><img src="../../images/projects/bookapp.webp" alt="Book Explorer app screens: popular books, search and book details" loading="lazy"><span class="badge">Mobile app</span></a>
+      <a class="project-media" href="https://github.com/Mukullight/bookapp"><img src="../../images/projects/bookapp.webp" alt="Book Explorer app screens: popular books, search and book details. The book covers shown are placeholders." loading="lazy"><span class="badge">Mobile app</span></a>
       <div class="project-body">
         <span class="n">Mobile app</span>
         <h2>Book Explorer</h2>
