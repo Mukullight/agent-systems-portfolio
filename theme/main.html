@@ -11,11 +11,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ config.site_description }}">
-  <meta property="og:image" content="{{ config.site_url }}assets/og-image.jpg">
+  <meta property="og:image" content="{{ config.site_url }}assets/og-image.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="A white-sailed boat and a lighthouse on an ink-wash sea under a red dawn, with the name Mukul Namagiri">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="{{ 'assets/favicon.svg' | url }}">
+  {#- raise ?v= whenever the icons or the preview image change: browsers and chat apps keep old copies for a long time #}
+  <link rel="icon" sizes="16x16 32x32 48x48" href="{{ 'assets/favicon.ico' | url }}?v=2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ 'assets/favicon.svg' | url }}?v=2">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}?v=2">
   <link rel="preload" href="{{ 'assets/fonts/rakkas.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ 'assets/fonts/archivo.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ 'assets/site.css' | url }}">
@@ -26,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="name" href="{{ nav.homepage.url | url }}"{% if page.is_homepage %} aria-label="Mukul Namagiri, home"{% endif %}><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="sail" d="M14 3c5 2 10 5 12 9l-1 9-14 1C9 15 10 8 14 3Z"/><path class="hull" d="M3 22c8 3 17 3 26-2-2 6-7 9-13 9S5 27 3 22Z"/></svg>{% if not page.is_homepage %}<span>Mukul Namagiri</span>{% endif %}</a>
+    <a class="name" href="{{ nav.homepage.url | url }}"{% if page.is_homepage %} aria-label="Mukul Namagiri, home"{% endif %}><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="sail" d="M14.6 2.8C19.4 4.2 24 6.4 26.2 9.2L25 19.6 10.2 20.6C8.4 14.6 9.6 8 14.6 2.8Z"/><path class="batten" d="M10.2 9.8Q18 9.4 26 12.2M9.4 15.2Q17 14.4 25.4 16.4"/><path class="hull" d="M2.4 19.4C8 23.4 20.6 23.8 30 16.8 28.8 24.6 23.6 28.4 16.8 28.4S4.6 26.2 2.4 19.4Z"/></svg>{% if not page.is_homepage %}<span>Mukul Namagiri</span>{% endif %}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <noscript><a class="burger" href="#site-links">Menu</a></noscript>
     <nav id="menu" aria-label="Pages">

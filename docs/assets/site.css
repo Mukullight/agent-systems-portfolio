@@ -47,7 +47,7 @@ img { max-width: 100%; height: auto; display: block; }
 .top { position: absolute; inset: 0 0 auto; z-index: 6; color: var(--foam); }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; padding-top: 22px; padding-bottom: 22px; }
 .top a { text-decoration: none; }
-.name { display: flex; align-items: center; gap: 10px; font: 24px/1 var(--brush); } .sail { fill: var(--red-hi); } .hull { fill: var(--foam); }
+.name { display: flex; align-items: center; gap: 10px; font: 24px/1 var(--brush); } .sail { fill: var(--red-hi); } .batten { fill: none; stroke: var(--ink); stroke-width: 1.4; } .hull { fill: var(--foam); }
 .top nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); font-weight: 600; }
 .top nav > a:not(.btn), .group > button { padding: 8px 0; background: linear-gradient(var(--red-hi), var(--red-hi)) 0 100% / 0 3px no-repeat; transition: background-size .3s; }
 .top nav > a:not(.btn):hover, .top nav > [aria-current], .group:hover > button, .group.here > button { background-size: 100% 3px; }

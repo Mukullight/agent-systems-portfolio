@@ -7,7 +7,7 @@ A portfolio and CV focused on AI agents, evals and reliability, drawn as an ink-
 ```
 pip install -r requirements.txt
 mkdocs serve                    # preview at http://127.0.0.1:8000/agent-systems-portfolio/
-python3 application/build.py    # rebuild the CV PDF and the link preview image (needs google-chrome and ImageMagick)
+python3 application/build.py    # rebuild the CV PDF, the link preview image and the icons (needs google-chrome and ImageMagick)
 python3 application/cover_letter.py   # rebuild the cover letter PDF from its page (needs google-chrome)
 python3 application/scene.py    # repaint the sea, boats and panels (needs numpy, scipy, pycairo and Pillow)
 mkdocs gh-deploy                # publish to the gh-pages branch
