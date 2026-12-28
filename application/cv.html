@@ -5,149 +5,370 @@
 <title>Mukul Namagiri, CV</title>
 <style>
   /* static files, so the PDF embeds ordinary TrueType fonts that applicant-tracking systems can read */
-  @font-face { font-family: Archivo; src: url(fonts/archivo-regular.ttf); font-weight: 400; }
-  @font-face { font-family: Archivo; src: url(fonts/archivo-semibold.ttf); font-weight: 600; }
-  @font-face { font-family: "Archivo Wide"; src: url(fonts/archivo-semibold-wide.ttf); font-weight: 600; }
+  @font-face { font-family: "Host Grotesk"; src: url(fonts/host-grotesk-400.ttf); font-weight: 400; }
+  @font-face { font-family: "Host Grotesk"; src: url(fonts/host-grotesk-500.ttf); font-weight: 500; }
+  @font-face { font-family: "Host Grotesk"; src: url(fonts/host-grotesk-600.ttf); font-weight: 600; }
+  @font-face { font-family: "Host Grotesk"; src: url(fonts/host-grotesk-700.ttf); font-weight: 700; }
+  @font-face { font-family: "Funnel Display"; src: url(fonts/funnel-display-400.ttf); font-weight: 400; }
+  @font-face { font-family: "Funnel Display"; src: url(fonts/funnel-display-500.ttf); font-weight: 500; }
+  @font-face { font-family: "Funnel Display"; src: url(fonts/funnel-display-700.ttf); font-weight: 700; }
 
   @page { size: A4; margin: 0; }
+  /* The site's palette. The layout below is the portfolio CV template (aestudio_application/cv/cv.html), unchanged. */
+  :root {
+    --bg: #12171A; --card: #1E272B;
+    --fg: #F3F6F4; --text: rgba(243,246,244,.86); --muted: #A9B6B5;
+    --paper: #E3E8E5; --ink: #12171A; --ink-soft: #4C5A5E;
+    --red: #E2401F; --red-soft: #F0532F; --red-dark: #A92B10; --red-tint: rgba(240,83,47,.16);
+    --rule: rgba(169,182,181,.18); --rule-strong: rgba(169,182,181,.40);
+    --display: "Funnel Display", "Host Grotesk", sans-serif;
+    --px: 13mm;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --ink: #1B1A2E; --soft: #5B5A70; --rule: #DCDBE4; --tag: #FFC72E; }
-  body { font: 400 9.3pt/1.42 Archivo, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  a { color: inherit; text-decoration: none; } ul { list-style: none; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; break-after: page; padding: 0 16mm; }
-  .page:last-child { break-after: auto; } .page + .page { padding-top: 13mm; }
-  header { background: var(--tag); margin: 0 -16mm; padding: 10mm 16mm 6mm; }
-  h1 { font-size: 27pt; font-weight: 600; font-family: "Archivo Wide"; letter-spacing: -.02em; line-height: 1; }
-  .role { font-size: 11.5pt; font-weight: 600; margin-top: 1.8mm; }
-  .contact { display: flex; flex-wrap: wrap; gap: 0 6mm; margin-top: 3.4mm; font-size: 8.8pt; }
-  .sum { font-size: 10.6pt; line-height: 1.42; margin-top: 5mm; }
-  section { margin-top: 5mm; }
-  h2 { font-size: 12pt; font-weight: 600; font-family: "Archivo Wide"; padding-bottom: 1.2mm; border-bottom: .45mm solid var(--ink); }
-  article { padding: 2.2mm 0; border-bottom: .2mm solid var(--rule); } article:last-child { border: 0; padding-bottom: 0; }
-  .h { display: flex; justify-content: space-between; gap: 5mm; align-items: baseline; }
-  h3 { font-size: 10pt; font-weight: 600; } h3 span { font-weight: 400; color: var(--soft); }
-  .r { font-size: 8.4pt; color: var(--soft); white-space: nowrap; }
-  li { position: relative; padding: .5mm 0 0 4mm; } li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; background: var(--tag); }
-  dl div { display: grid; grid-template-columns: 37mm 1fr; gap: 4mm; padding: 1.25mm 0; border-bottom: .2mm solid var(--rule); } dl div:last-child { border: 0; } dt { font-weight: 600; }
-  .foot { height: 0; }
+  html, body { background: #425054; }
+  body { font-family: "Host Grotesk", Helvetica, Arial, sans-serif; color: var(--fg); -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  .page { width: 210mm; height: 297mm; margin: 0 auto 10mm; background: var(--bg); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  @media print { html, body { background: none; } .page { margin: 0; break-after: page; } .page:last-child { break-after: auto; } }
+  .page::before { content: ""; position: absolute; top: -95mm; right: -60mm; width: 175mm; height: 175mm; background: radial-gradient(circle, rgba(130,152,158,.42), rgba(130,152,158,0) 70%); pointer-events: none; }
+  .page::after { content: ""; position: absolute; bottom: -110mm; left: -80mm; width: 170mm; height: 170mm; background: radial-gradient(circle, rgba(226,64,31,.20), rgba(226,64,31,0) 70%); pointer-events: none; }
+  .page > * { position: relative; z-index: 1; }
+
+  .strip { display: flex; align-items: center; gap: 3mm; padding: 6mm var(--px) 0; font-size: 7pt; color: var(--muted); }
+  .brand { display: inline-grid; place-items: center; width: 7.5mm; height: 7.5mm; background: var(--paper); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 7pt; letter-spacing: -.02em; border-radius: 1px; position: relative; overflow: hidden; }
+  .brand::after { content: ""; position: absolute; right: 0; bottom: 0; width: 2.2mm; height: 2.6mm; background: var(--red); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .strip .x { font-size: 8pt; }
+  .strip .lbl.for { color: var(--red-soft); }
+  .strip .lbl { font-weight: 500; color: var(--fg); font-size: 7.6pt; }
+  .strip .pg { margin-left: auto; font-family: var(--display); color: var(--fg); }
+  .strip .pg span { color: var(--red-soft); }
+
+  .tri { display: inline-block; flex-shrink: 0; width: 2.6mm; height: 3mm; background: var(--red); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .eyebrow { display: flex; align-items: center; gap: 2mm; font-size: 8pt; font-weight: 500; color: var(--red-soft); }
+  .label { font-size: 5.8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+
+  .hero { padding: 6mm var(--px) 0; }
+  .hero h1 { font-size: 42pt; line-height: .92; letter-spacing: -.035em; font-weight: 500; margin: 3mm 0 0; }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .contact { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr 1fr; margin-top: 5.5mm; border-top: 1px solid var(--rule-strong); }
+  .contact > * { padding: 2.6mm 3mm 0 0; display: flex; flex-direction: column; gap: 1mm; }
+  .contact > * + * { padding-left: 3mm; border-left: 1px solid var(--rule); }
+  .contact b { font-size: 8.4pt; font-weight: 600; letter-spacing: -.005em; }
+  .contact a b { border-bottom: 1px solid var(--red); padding-bottom: .3mm; width: fit-content; }
+
+  .sec { padding: 0 var(--px); margin-top: 4.6mm; }
+  .sec-h { display: grid; grid-template-columns: 40mm 1fr; align-items: end; gap: 6mm; padding-bottom: 2mm; border-bottom: 1px solid var(--rule-strong); margin-bottom: 2.6mm; }
+  .sec-h .no { font-family: var(--display); font-size: 8pt; color: var(--red-soft); display: flex; align-items: center; gap: 2mm; }
+  .sec-h h2 { font-size: 16pt; line-height: 1; letter-spacing: -.025em; font-weight: 500; }
+  .sec-h h2 em { font-style: italic; color: var(--red); }
+
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .deg { background: var(--card); border: 1px solid var(--rule); border-radius: 1px; padding: 2.4mm 3.6mm; display: flex; flex-direction: column; gap: .8mm; position: relative; overflow: hidden; }
+  .deg.feat { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .deg.feat::before { content: ""; position: absolute; top: -40mm; right: -40mm; width: 80mm; height: 80mm; background: radial-gradient(circle, rgba(226,64,31,.26), rgba(226,64,31,0) 70%); }
+  .deg > * { position: relative; }
+  .deg .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .deg .when { font-family: var(--display); font-size: 7.2pt; color: var(--red-soft); }
+  .deg.feat .when { color: var(--red-dark); }
+  .deg .top.dhead { display: grid; grid-template-columns: 9mm 1fr; gap: 2.6mm; align-items: center; justify-content: start; }
+  .deg.feat .logo { box-shadow: 0 0 0 1px rgba(18,23,26,.12); }
+  .deg h3 { font-size: 12pt; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+  .deg .loc { font-size: 7pt; color: var(--muted); }
+  .deg.feat .loc, .deg.feat .k { color: var(--ink-soft); }
+  .deg .what { font-size: 7.8pt; font-weight: 600; line-height: 1.35; }
+  .deg .courses { font-size: 7pt; line-height: 1.4; padding-top: 1.3mm; border-top: 1px solid var(--rule); margin-top: auto; color: var(--text); }
+  .deg.feat .courses { border-color: rgba(18,23,26,.12); color: rgba(18,23,26,.84); }
+  .deg .k { color: var(--muted); }
+
+  .role { display: grid; grid-template-columns: 40mm 1fr; gap: 6mm; padding: 2.6mm 0 2.6mm; border-bottom: 1px solid var(--rule); }
+  .role:last-child { border-bottom: 0; }
+  .meta { display: flex; flex-direction: column; gap: 1.2mm; }
+  .meta .when { font-family: var(--display); font-size: 7.6pt; color: var(--red-soft); font-weight: 500; }
+  .meta .org { font-size: 9pt; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+  .meta .loc { font-size: 7pt; color: var(--muted); }
+  .mhead { display: grid; grid-template-columns: 10mm 1fr; gap: 2.4mm; align-items: center; }
+  .mt { display: flex; flex-direction: column; gap: .8mm; }
+  .logo { width: 10mm; height: 10mm; background: #fff; border-radius: 1px; display: grid; place-items: center; padding: 1.2mm; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo.sm { width: 7mm; height: 7mm; padding: .8mm; }
+  .vorg { display: inline-flex; align-items: center; gap: 2mm; }
+  .body h3 { font-size: 12.5pt; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 2mm; }
+  .now { display: inline-flex; align-items: center; gap: 1.2mm; font-size: 5.8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--red-soft); background: var(--red-tint); padding: .8mm 1.6mm; border-radius: 1px; width: fit-content; margin-top: .6mm; }
+  .now::before { content: ""; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--red); }
+  .bul { display: flex; flex-direction: column; }
+  .bul li { position: relative; padding: .95mm 0 .95mm 4mm; font-size: 7.35pt; line-height: 1.42; color: var(--text); border-top: 1px solid var(--rule); }
+  .bul li:first-child { border-top: 0; padding-top: 0; }
+  .bul li::before { content: ""; position: absolute; left: 0; top: 2.15mm; width: 1.7mm; height: 1.9mm; background: var(--red); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .bul li:first-child::before { top: 1.2mm; }
+  .bul b { font-weight: 600; color: var(--fg); }
+  .bul.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+  .bul.two li:nth-child(2) { border-top: 0; padding-top: 0; }
+  .bul.two li:nth-child(2)::before { top: 1.2mm; }
+
+  .proj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .pc { background: var(--card); border: 1px solid var(--rule); border-radius: 1px; padding: 2.6mm 3.2mm; display: flex; flex-direction: column; gap: 1.1mm; position: relative; }
+  .pc::after { content: ""; position: absolute; right: 0; top: 0; width: 3.6mm; height: 4mm; background: var(--red); clip-path: polygon(100% 0, 100% 100%, 0 0); }
+  .pc .n { font-family: var(--display); font-size: 7.2pt; color: var(--red-soft); }
+  .pc h3 { font-size: 10pt; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+  .pc .tag { font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--muted); line-height: 1.35; }
+  .pc p { font-size: 7pt; line-height: 1.42; color: var(--text); }
+  .pc .tech { margin-top: auto; padding-top: 1.6mm; border-top: 1px solid var(--rule); font-size: 6.6pt; line-height: 1.4; color: var(--muted); }
+  .pc .tech b { color: var(--red-soft); }
+
+  .skills.sklist { display: flex; flex-direction: column; }
+  .sklist .skr { display: grid; grid-template-columns: 36mm 1fr; gap: 3mm; padding: .55mm 0; border-bottom: 1px solid var(--rule); }
+  .sklist .skr:last-child { border-bottom: 0; }
+  .sklist .skr h4 { font-size: 7.2pt; font-weight: 600; display: flex; gap: 2mm; align-items: baseline; color: var(--fg); }
+  .sklist .skr h4 span { font-family: var(--display); font-size: 6.4pt; color: var(--red-soft); font-weight: 500; }
+  .sklist .skr p { font-size: 6.8pt; line-height: 1.4; color: var(--text); }
+
+  .bottom { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5mm; }
+  .mini h4 { font-size: 8.6pt; font-weight: 600; display: flex; align-items: center; gap: 1.8mm; padding-bottom: 1.6mm; border-bottom: 1px solid var(--rule-strong); margin-bottom: .6mm; }
+  .mini ul + h4 { margin-top: 2.4mm; }
+  .mini li { display: grid; grid-template-columns: 5mm 1fr; padding: 1mm 0; border-bottom: 1px solid var(--rule); font-size: 7pt; line-height: 1.4; color: var(--text); }
+  .mini li:last-child { border-bottom: 0; }
+  .mini li .n { font-family: var(--display); font-size: 6.6pt; color: var(--red-soft); padding-top: .2mm; }
+  .mini b { font-weight: 600; color: var(--fg); }
+  .v { padding: 1.2mm 0 1.4mm; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: .8mm; }
+  .v:last-child { border-bottom: 0; }
+  .v .top { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+  .v .org { font-size: 8.4pt; font-weight: 600; letter-spacing: -.01em; }
+  .v .when { font-family: var(--display); font-size: 6.8pt; color: var(--red-soft); white-space: nowrap; }
+  .v .role-t { font-size: 6.8pt; color: var(--muted); }
+  .v p { font-size: 7pt; line-height: 1.42; color: var(--text); }
+  .v p b { color: var(--fg); font-weight: 600; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 2.4mm var(--px) 3.4mm; font-size: 6.6pt; color: var(--muted); border-top: 1px solid var(--rule); margin-top: auto; }
+  .foot .word { font-family: var(--display); font-weight: 500; font-size: 9pt; letter-spacing: -.02em; color: var(--fg); }
+  .foot .word span { color: var(--red); }
+
+  /* long project cards use the template's bullet list */
+  .pc .bul li { font-size: 7pt; }
 </style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <h1>Mukul Namagiri</h1>
-    <p class="role">AI engineer, agent systems</p>
-    <p class="contact"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a><span>+91 95501 21741</span><a href="https://mukullight.github.io/agent-systems-portfolio/">mukullight.github.io/agent-systems-portfolio</a><a href="https://github.com/Mukullight">github.com/Mukullight</a></p>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="strip">
+    <span class="brand">MN</span><span class="x">×</span><span class="lbl">Curriculum Vitae</span>
+    <span class="pg"><span>01</span> / 02</span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow"><span class="tri"></span>AI engineer, agent systems</p>
+    <h1>Mukul<br>Namagiri<em>.</em></h1>
+    <div class="contact">
+      <a href="mailto:mukul.namagiri.pm@gmail.com"><span class="label">Email:</span><b>mukul.namagiri.pm@gmail.com</b></a>
+      <div><span class="label">Mobile:</span><b>+91 95501 21741</b></div>
+      <a href="https://github.com/Mukullight"><span class="label">GitHub:</span><b>github.com/Mukullight</b></a>
+      <a href="https://mukullight.github.io/agent-systems-portfolio/"><span class="label">Portfolio:</span><b>agent-systems-portfolio</b></a>
+    </div>
   </header>
-  <p class="sum">I build AI agents, the evals that judge them and the infrastructure that keeps them running. I’ve been building LLM features since 2023, including document question answering, OCR extraction and live news scoring. I work in Python and TypeScript.</p>
 
-  <section>
-    <h2>Agent systems, December 2026</h2>
-    <article>
-      <div class="h"><h3>Side-task arena <span>Agent harness and sandboxes</span></h3><a class="r" href="https://side-task-arena.vercel.app/">side-task-arena.vercel.app</a></div>
-      <ul>
-        <li>Built a coding agent with shell and file tools and ran 72 sessions in batches on one GPU. Each prompt is cut to fit the model’s window, and a failed batch is retried one prompt at a time.</li>
-        <li>Gave each session its own sandbox, with an unprivileged user, planted fake credentials, and stand-ins that record any use of network, cloud, database or payment tools.</li>
-        <li>Saved state after every step. A killed run resumes by replaying its tool calls, with no model calls.</li>
-        <li>Measured what an LLM judge needs to see. At a 1% false-alarm rate it caught 71% of 213 planted harmful actions with the session’s earlier actions in view, and 59% once tool outputs were added.</li>
-      </ul>
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>01</span><h2>Experience</h2></div>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="logos/sobha-realty.svg" alt="Sobha Realty logo"></span><div class="mt"><span class="when">Sep 2026 – present</span><span class="org">Sobha Realty</span></div></div><span class="loc">Hyderabad, India</span><span class="now">Current</span></div>
+      <div class="body">
+        <h3>AI Engineer</h3>
+        <ul class="bul">
+          <li><b>Sales dashboard:</b> Built the dashboard that shows where deals get stuck and gives the whole organisation the same view.</li>
+          <li><b>Internal tools:</b> Built tools across the CRM, sales funnels and customer data, used for daily and monthly tracking.</li>
+        </ul>
+      </div>
     </article>
-    <article>
-      <div class="h"><h3>labkit <span>The platform that runs the experiments</span></h3><a class="r" href="https://github.com/Mukullight/deployapollo">github.com/Mukullight/deployapollo</a></div>
-      <ul>
-        <li>Built a run queue on PostgreSQL with compare-and-set state changes, so two workers can’t move the same run twice.</li>
-        <li>Added retries with exponential backoff, deadlines, storage that refuses to overwrite, and idempotent publishing.</li>
-        <li>Set the gates a result must pass to be published: a valid schema, no missing or impossible values, and no drop beyond a set limit against the last published run. A failed gate keeps the last good run live.</li>
-        <li>Set up GitHub Actions to lint, type-check and test the platform, then build and deploy its four Next.js and TypeScript dashboards.</li>
-      </ul>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="logos/factity.png" alt="Factity logo"></span><div class="mt"><span class="when">Sep 2024 – present</span><span class="org">Factity</span></div></div><span class="loc">Non-profit AI safety platform<br>Milton Keynes, UK</span></div>
+      <div class="body">
+        <h3>AI Developer (Independent Contractor)</h3>
+        <ul class="bul two">
+          <li><b>RAG engine:</b> Built a system that answers questions from a user’s own documents on a locally run model, weighing how much each document matters. LangChain, Ollama, Django, SageMaker.</li>
+          <li><b>OCR extraction:</b> Built OCR that reads heavily blurred images and fills the right fields in a preset format.</li>
+          <li><b>Platform:</b> Built the landing page and backend, and a question bank on AI oversight and risk with Next.js, MongoDB and AWS.</li>
+          <li><b>Benchmarks tracker:</b> Built a tracker that compares models across 2,827 records, 40 benchmarks and 33 capabilities.</li>
+          <li><b>AI policy graph:</b> Mapped the EU AI Act against the G7 Hiroshima Process in an interactive knowledge graph.</li>
+          <li><b>Flood monitoring:</b> Built a live dashboard for CMCL, in support of the UK Department for Environment, Food &amp; Rural Affairs.</li>
+        </ul>
+      </div>
     </article>
-    <article>
-      <div class="h"><h3>Watcher test bench <span>Finding where an LLM judge fails</span></h3><a class="r" href="https://watcher-dashboard-inky.vercel.app/">watcher-dashboard-inky.vercel.app</a></div>
-      <ul>
-        <li>Tested an open-source agent monitor on 382 labelled actions, with two open models as its judge. It stopped 73% of the most severe actions and 0.8% of harmless ones.</li>
-        <li>Traced 18 of its 34 severe misses to a cheap first model that passed them before the stronger one could look, and found prompt injection to be its weak spot, with 24 of 51 severe cases stopped.</li>
-      </ul>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="logos/figg.png" alt="Figg Wealth logo"></span><div class="mt"><span class="when">Oct 2023 – Sep 2024</span><span class="org">Figg Wealth</span></div></div><span class="loc">Birmingham, UK</span></div>
+      <div class="body">
+        <h3>Quantitative Developer</h3>
+        <ul class="bul two">
+          <li><b>Live news scoring:</b> Streamed three financial news feeds into one pipeline and scored sentiment for FTSE 100 companies with locally run Llama models.</li>
+          <li><b>Summaries:</b> Built automatic summaries that flag a change in sentiment, and the interface portfolio managers used to explore it.</li>
+        </ul>
+      </div>
     </article>
-    <article>
-      <div class="h"><h3>Monitor lab <span>Training a small judge</span></h3><a class="r" href="https://monitor-lab-opal.vercel.app/">monitor-lab-opal.vercel.app</a></div>
-      <ul>
-        <li>Fine-tuned a 0.5B model to judge agent actions. On scenario families it never trained on, it went from catching 9% of risky actions to 94%, but also stopped 48% of harmless ones. I traced that to a reward that never charged for false alarms.</li>
-      </ul>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="logos/blockchain.png" alt="Blockchain Advisors logo"></span><div class="mt"><span class="when">Feb 2024 – Apr 2024</span><span class="org">Blockchain Advisors</span></div></div><span class="loc">Birmingham, UK</span></div>
+      <div class="body">
+        <h3>Software Engineer</h3>
+        <ul class="bul two">
+          <li><b>Reporting:</b> Automated investment reports for more than 100 firms in the EU and UK.</li>
+          <li><b>Data pipelines:</b> Built pipelines that halved cleaning time.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="role">
+      <div class="meta"><div class="mhead"><span class="logo"><img src="logos/bit.png" alt="Birla Institute of Technology logo"></span><div class="mt"><span class="when">Jul 2021 – Jul 2023</span><span class="org">Birla Institute of Technology</span></div></div><span class="loc">Ranchi, India</span></div>
+      <div class="body">
+        <h3>Machine Learning Research Assistant</h3>
+        <ul class="bul">
+          <li><b>Physics-informed ML:</b> Built a physics-informed model of population dynamics and analysed the stability of its solutions.</li>
+        </ul>
+      </div>
     </article>
   </section>
-  <section>
-    <h2>Experience</h2>
-    <article>
-      <div class="h"><h3>AI Engineer, Sobha Realty <span>Hyderabad</span></h3><span class="r">Sep 2026 – now</span></div>
-      <ul><li>Built the sales dashboard that shows where deals get stuck, and internal tools across the CRM, sales funnels and customer data.</li></ul>
-    </article>
-    <article>
-      <div class="h"><h3>AI Developer, contractor, Factity <span>Non-profit AI safety platform, Milton Keynes</span></h3><span class="r">Sep 2024 – now</span></div>
-      <ul>
-        <li>Built a RAG engine that answers questions from a user’s own documents on a locally run model, weighing how much each document matters. LangChain, Ollama, Django, SageMaker.</li>
-        <li>Built OCR extraction that reads heavily blurred images and fills the right fields in a preset format.</li>
-        <li>Built the platform’s landing page and backend, and a question bank on AI oversight and risk with Next.js, MongoDB and AWS.</li>
-        <li>Built a tracker that compares models across 2,827 records, 40 benchmarks and 33 capabilities.</li>
-        <li>Mapped the EU AI Act against the G7 Hiroshima Process in an interactive knowledge graph.</li>
-        <li>Built a live flood monitoring dashboard for CMCL, in support of the UK Department for Environment, Food &amp; Rural Affairs.</li>
-      </ul>
-    </article>
-  </section>
-  <div class="foot"></div>
-</div>
 
-<div class="page">
-  <section style="margin-top:0">
-    <h2>Experience, continued</h2>
-    <article>
-      <div class="h"><h3>Quantitative Developer, Figg Wealth <span>Birmingham</span></h3><span class="r">Oct 2023 – Sep 2024</span></div>
-      <ul>
-        <li>Streamed three financial news feeds into one pipeline and scored sentiment for FTSE 100 companies with locally run Llama models.</li>
-        <li>Built automatic summaries that flag a change in sentiment, and the interface portfolio managers used to explore it.</li>
-      </ul>
-    </article>
-    <article>
-      <div class="h"><h3>Software Engineer, Blockchain Advisors <span>Birmingham</span></h3><span class="r">Feb – Apr 2024</span></div>
-      <ul><li>Automated investment reports for more than 100 firms in the EU and UK, and built data pipelines that halved cleaning time.</li></ul>
-    </article>
-    <article>
-      <div class="h"><h3>Machine Learning Research Assistant, Birla Institute of Technology <span>Ranchi</span></h3><span class="r">Jul 2021 – Jul 2023</span></div>
-      <ul><li>Built a physics-informed model of population dynamics and analysed the stability of its solutions.</li></ul>
-    </article>
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>02</span><h2>Education</h2></div>
+    <div class="edu">
+      <article class="deg feat">
+        <div class="top dhead"><span class="logo" style="width:9mm;height:9mm"><img src="logos/bcu.png" alt="Birmingham City University logo"></span><h3>Birmingham City University</h3></div>
+        <span class="loc">Birmingham, United Kingdom</span>
+        <span class="when">September 2023 – January 2024</span>
+        <p class="what">MSc Artificial Intelligence, Merit</p>
+        <p class="courses"><span class="k">Courses:</span> Python, Applied AI, AI safety, Machine Learning, Fin Tech, Risk and Portfolio Management</p>
+      </article>
+      <article class="deg">
+        <div class="top dhead"><span class="logo" style="width:9mm;height:9mm"><img src="logos/bit.png" alt="Birla Institute of Technology logo"></span><h3>Birla Institute of Technology</h3></div>
+        <span class="loc">Ranchi, India</span>
+        <span class="when">July 2020 – June 2023</span>
+        <p class="what">BSc Mathematics and Computer Science, GPA 9.0</p>
+        <p class="courses"><span class="k">Courses:</span> Operating Systems, Data Structures and Algorithms, DBMS and Networking, Mathematical Analysis and Algebra</p>
+      </article>
+    </div>
   </section>
-  <section>
-    <h2>Other projects</h2>
-    <article><div class="h"><h3>Security cascade <span>Cheap checks before expensive models</span></h3><a class="r" href="https://security-cascade.vercel.app/">security-cascade.vercel.app</a></div>
-      <ul><li>Built sixteen pattern checks that read a file in about a millisecond. On 1,314 files they caught 67% of the vulnerable ones and flagged 38% of the fixed ones. The model tiers behind them are built and not yet measured.</li></ul></article>
-    <article><div class="h"><h3>Drift correction <span>Brazil AI Alignment Hackathon, with ezeleis</span></h3><a class="r" href="https://github.com/Mukullight/open-source-hackathon-public-project">open-source-hackathon-public-project</a></div>
-      <ul><li>Fine-tuned a 3B model to catch its own drift. It flagged 40 of 40 inserted cases. A control model showed that the later effects came from fine-tuning in general, so we reported no transfer.</li></ul></article>
-    <article><div class="h"><h3>Book Explorer <span>TypeScript, React Native, Expo</span></h3><a class="r" href="https://github.com/Mukullight/bookapp">github.com/Mukullight/bookapp</a></div>
-      <ul><li>Built a book search app for Android, iOS and the web on the Google Books API.</li></ul></article>
-    <article><div class="h"><h3>NullVal <span>Python package</span></h3><a class="r" href="https://pypi.org/project/nullval/">pypi.org/project/nullval</a></div>
-      <ul><li>Published a library that fills missing values and handles outliers in dataframes.</li></ul></article>
+
+  <footer class="foot"><span class="word">Mukul Namagiri<span>.</span></span><span>mukul.namagiri.pm@gmail.com · +91 95501 21741</span></footer>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="strip">
+    <span class="brand">MN</span><span class="x">×</span><span class="lbl">Curriculum Vitae</span><span class="x">·</span><span class="lbl for">AI engineer, agent systems</span>
+    <span class="pg"><span>02</span> / 02</span>
+  </div>
+
+  <section class="sec" style="margin-top:1.2mm">
+    <div class="sec-h"><span class="no"><span class="tri"></span>03</span><h2>Projects</h2></div>
+    <div class="proj">
+      <article class="pc">
+        <span class="n">01</span>
+        <h3>Side-task arena</h3>
+        <span class="tag">(Agent harness, sandboxes)</span>
+        <ul class="bul">
+          <li><b>Harness:</b> Built a coding agent with shell and file tools and ran 72 sessions in batches on one GPU. Prompts are cut to fit the model’s window, and a failed batch is retried one prompt at a time.</li>
+          <li><b>Sandboxes:</b> Gave each session its own, with an unprivileged user, planted fake credentials, and stand-ins that record any use of network, cloud, database or payment tools.</li>
+          <li><b>Recovery:</b> Saved state after every step. A killed run resumes by replaying its tool calls, with no model calls.</li>
+          <li><b>Judge evals:</b> At a 1% false-alarm rate, an LLM judge caught 71% of 213 planted harmful actions with the session’s earlier actions in view, and 59% once tool outputs were added.</li>
+        </ul>
+        <p class="tech"><b>Tech:</b> Python, vLLM, FastAPI, TypeScript, Next.js.<br><b>Link:</b> <a href="https://side-task-arena.vercel.app/">side-task-arena.vercel.app</a></p>
+      </article>
+      <article class="pc">
+        <span class="n">02</span>
+        <h3>labkit</h3>
+        <span class="tag">(Platform, reliability)</span>
+        <ul class="bul">
+          <li><b>Run queue:</b> Built on PostgreSQL with compare-and-set state changes, so two workers can’t move the same run twice.</li>
+          <li><b>Failures:</b> Added retries with exponential backoff, deadlines, storage that refuses to overwrite, and idempotent publishing.</li>
+          <li><b>Release gates:</b> A result needs a valid schema, no missing or impossible values, and no drop beyond a set limit against the last published run. A failed gate keeps the last good run live.</li>
+          <li><b>CI/CD:</b> GitHub Actions lint, type-check and test the platform, then build and deploy its four Next.js and TypeScript dashboards.</li>
+        </ul>
+        <p class="tech"><b>Tech:</b> Python, PostgreSQL, SQLAlchemy, Prefect, MLflow, Docker Compose, S3.<br><b>Link:</b> <a href="https://github.com/Mukullight/deployapollo">github.com/Mukullight/deployapollo</a></p>
+      </article>
+      <article class="pc">
+        <span class="n">03</span>
+        <h3>Watcher test bench</h3>
+        <span class="tag">(LLM-as-judge evals)</span>
+        <ul class="bul">
+          <li><b>Evaluation:</b> Tested an open-source agent monitor on 382 labelled actions, with two open models as its judge. It stopped 73% of the most severe actions and 0.8% of harmless ones.</li>
+          <li><b>Failure analysis:</b> Traced 18 of its 34 severe misses to a cheap first model that passed them before the stronger one could look.</li>
+          <li><b>Weak spot:</b> Prompt injection, with 24 of 51 severe cases stopped.</li>
+        </ul>
+        <p class="tech"><b>Tech:</b> Python, Ollama, FastAPI, TypeScript, Next.js.<br><b>Link:</b> <a href="https://watcher-dashboard-inky.vercel.app/">watcher-dashboard-inky.vercel.app</a></p>
+      </article>
+      <article class="pc">
+        <span class="n">04</span>
+        <h3>Monitor lab</h3>
+        <span class="tag">(Training a small judge)</span>
+        <p>Fine-tuned a 0.5B model to judge agent actions. On scenario families it never trained on, it went from catching 9% of risky actions to 94%, but also stopped 48% of harmless ones. I traced that to a reward that never charged for false alarms.</p>
+        <p class="tech"><b>Tech:</b> PyTorch, TRL, LoRA, FastAPI, Next.js.<br><b>Link:</b> <a href="https://monitor-lab-opal.vercel.app/">monitor-lab-opal.vercel.app</a></p>
+      </article>
+      <article class="pc">
+        <span class="n">05</span>
+        <h3>Security cascade</h3>
+        <span class="tag">(Cheap checks before expensive models)</span>
+        <p>Built sixteen pattern checks that read a file in about a millisecond. On 1,314 files they caught 67% of the vulnerable ones and flagged 38% of the fixed ones. The model tiers behind them are built and not yet measured.</p>
+        <p class="tech"><b>Tech:</b> Python, FastAPI, TypeScript, Next.js.<br><b>Link:</b> <a href="https://security-cascade.vercel.app/">security-cascade.vercel.app</a></p>
+      </article>
+      <article class="pc">
+        <span class="n">06</span>
+        <h3>Drift correction</h3>
+        <span class="tag">(Brazil AI Alignment Hackathon)</span>
+        <p>With ezeleis, fine-tuned a 3B model to catch its own drift. It flagged 40 of 40 inserted cases. A control model showed that the later effects came from fine-tuning in general, so we reported no transfer.</p>
+        <p class="tech"><b>Tech:</b> Python, Qwen2.5 3B, LoRA.<br><b>Link:</b> <a href="https://github.com/Mukullight/open-source-hackathon-public-project">github.com/Mukullight/open-source-hackathon-public-project</a></p>
+      </article>
+    </div>
   </section>
-  <section>
-    <h2>Skills</h2>
-    <dl>
-      <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Java, C#, C</dd></div>
-      <div><dt>Agents and LLMs</dt><dd>LangChain, vLLM, Ollama, Hugging Face Transformers, TRL, LoRA, LLM APIs, Claude Code</dd></div>
-      <div><dt>Evals and red-teaming</dt><dd>Inspect, Promptfoo, DeepEval, lm-evaluation-harness, Garak, PyRIT, Langfuse</dd></div>
-      <div><dt>Backend and web</dt><dd>FastAPI, Django, Flask, Next.js, React, PostgreSQL, Redis, MongoDB</dd></div>
-      <div><dt>Infrastructure</dt><dd>Docker, GitHub Actions, Prefect, Airflow, MLflow, AWS (SageMaker, S3, Rekognition), Linux</dd></div>
-      <div><dt>AI governance</dt><dd>NIST AI RMF, EU AI Act, ISO/IEC 42001, OWASP LLM Top 10, MITRE ATLAS</dd></div>
-    </dl>
+
+  <section class="sec">
+    <div class="sec-h"><span class="no"><span class="tri"></span>04</span><h2>Skills Summary</h2></div>
+    <div class="skills sklist">
+      <div class="skr"><h4><span>01</span>Languages:</h4><p>Python, TypeScript, JavaScript, SQL, Java, C#, C</p></div>
+      <div class="skr"><h4><span>02</span>Agents and LLMs:</h4><p>LangChain, vLLM, Ollama, Hugging Face Transformers, TRL, LoRA, LLM APIs, Claude Code</p></div>
+      <div class="skr"><h4><span>03</span>Evals and red-teaming:</h4><p>Inspect, Promptfoo, DeepEval, lm-evaluation-harness, Garak, PyRIT, Langfuse</p></div>
+      <div class="skr"><h4><span>04</span>Backend and web:</h4><p>FastAPI, Django, Flask, Next.js, React, PostgreSQL, Redis, MongoDB</p></div>
+      <div class="skr"><h4><span>05</span>Infrastructure:</h4><p>Docker, GitHub Actions, Prefect, Airflow, MLflow, AWS (SageMaker, S3, Rekognition), Linux</p></div>
+      <div class="skr"><h4><span>06</span>AI governance:</h4><p>NIST AI RMF, EU AI Act, ISO/IEC 42001, OWASP LLM Top 10, MITRE ATLAS</p></div>
+    </div>
   </section>
-  <section>
-    <h2>Education</h2>
-    <article><div class="h"><h3>MSc Artificial Intelligence, Merit <span>Birmingham City University</span></h3><span class="r">Sep 2023 – Jan 2024</span></div></article>
-    <article><div class="h"><h3>BSc Mathematics and Computer Science, GPA 9.0 <span>Birla Institute of Technology</span></h3><span class="r">Jul 2020 – Jun 2023</span></div></article>
+
+  <section class="sec">
+    <div class="bottom">
+      <div class="mini">
+        <h4><span class="tri"></span>Volunteer Experience</h4>
+        <div class="v">
+          <div class="top"><span class="vorg"><span class="logo sm"><img src="logos/hospice.png" alt="Saint Francis Hospice logo"></span><span class="org">Saint Francis Hospice</span></span><span class="when">2025 – present</span></div>
+          <span class="role-t">Charity Volunteer · London, United Kingdom</span>
+          <p><b>Fundraising:</b> I help run the charity shop.</p>
+        </div>
+        <div class="v">
+          <div class="top"><span class="vorg"><span class="logo sm"><img src="logos/sds.png" alt="Society for Data Science logo"></span><span class="org">Society for Data Science</span></span><span class="when">2020 – present</span></div>
+          <span class="role-t">Volunteer Educator · Ranchi, India</span>
+          <p><b>Mentorship:</b> I teach junior developers and run technical events.</p>
+        </div>
+      </div>
+      <div class="mini">
+        <h4><span class="tri"></span>Packages &amp; Apps</h4>
+        <ul>
+          <li><span class="n">01</span><span><b><a href="https://pypi.org/project/nullval/">NullVal</a>:</b> Published a library that fills missing values and handles outliers in dataframes.</span></li>
+          <li><span class="n">02</span><span><b><a href="https://github.com/Mukullight/bookapp">Book Explorer</a>:</b> Built a book search app for Android, iOS and the web on the Google Books API, with TypeScript, React Native and Expo.</span></li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h4><span class="tri"></span>Certifications</h4>
+        <ul>
+          <li><span class="n">01</span><span>AI Explainability 360 for AI and ML – IBM</span></li>
+          <li><span class="n">02</span><span>Python for Data Science &amp; Algorithms – GeeksforGeeks</span></li>
+        </ul>
+        <h4><span class="tri"></span>Honors &amp; Awards</h4>
+        <ul>
+          <li><span class="n">01</span><span>Postgraduate Data Science Scholarship – Office for Students (OfS), UK</span></li>
+          <li><span class="n">02</span><span>Winner, ELAN Hackathon – OfS and IBM</span></li>
+          <li><span class="n">03</span><span>Mathematics Training and Talent Search, Level 1 – IIT Madras</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Awards and volunteering</h2>
-    <article><p>Winner, ELAN Hackathon (Office for Students and IBM). Postgraduate Data Science Scholarship (Office for Students). Mathematics Training and Talent Search, Level 1 (IIT Madras).</p></article>
-    <article><p>I teach junior developers at the Society for Data Science and help run a charity shop for Saint Francis Hospice.</p></article>
-  </section>
-  <div class="foot"></div>
-</div>
+
+  <footer class="foot"><span class="word">Mukul Namagiri<span>.</span></span><a href="https://mukullight.github.io/agent-systems-portfolio/">mukullight.github.io/agent-systems-portfolio · github.com/Mukullight</a></footer>
+</section>
+
 </body>
 </html>
