@@ -1,0 +1,33 @@
+{# The moving sea. `front` is the strip nearest the reader; it runs into the colour of whatever sits below it. #}
+{% macro sea(front='wave-4', boat='boat', light=true) %}
+<div class="sea" aria-hidden="true">
+  {% if light %}<div class="light"><i class="beam"></i><img src="{{ 'images/scene/lighthouse.webp' | url }}" width="900" height="1300" alt=""></div>{% endif %}
+  <i class="wave w1" data-wave="1" data-speed="9"></i>
+  <i class="wave w2" data-wave="2" data-speed="17"></i>
+  {% if boat %}<img class="boat" src="{{ ('images/scene/' ~ boat ~ '.webp') | url }}" width="1100" height="1000" alt="">{% endif %}
+  <i class="wave w3" data-wave="3" data-speed="28"></i>
+  <i class="wave w4 {{ front }}" data-wave="{{ '3' if front == 'surf' else '4' }}" data-speed="44"></i>
+</div>
+{% endmacro %}
+
+{% macro page_head(title, text) %}
+<section class="page-head scene">
+  <div class="sky"></div><div class="clouds"></div>
+  <div class="wrap"><h1>{{ title }}</h1><p>{{ text }}</p></div>
+  <div class="water">{{ sea('surf', light=false) }}</div>
+</section>
+{% endmacro %}
+
+{% macro features(items) %}
+<section class="wrap block">
+  <h2>LLM features I’ve built at work</h2>
+  <div class="three">
+    {% for f in items %}<article><h3>{{ f.title }}</h3><p class="where">{{ f.where }}</p><p>{{ f.text }}</p><p class="stack">{{ f.stack }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{# The painted panel for each system, by its id in data/work.yml. #}
+{% set art = {'side-task-arena': 'arena', 'labkit': 'harbour', 'watcher': 'two-lights', 'monitor-lab': 'lantern', 'security-cascade': 'gates'} %}
+{% macro panel(id, eager=false) %}<img src="{{ ('images/scene/' ~ art.get(id, 'arena') ~ '.webp') | url }}" width="1000" height="760" alt=""{% if not eager %} loading="lazy"{% endif %}>{% endmacro %}

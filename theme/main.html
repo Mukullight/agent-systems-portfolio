@@ -6,7 +6,7 @@
   {%- set title = config.site_name ~ ', AI engineer' if page.is_homepage else page.title ~ ' · ' ~ config.site_name %}
   <title>{{ title }}</title>
   <meta name="description" content="{{ config.site_description }}">
-  <meta name="theme-color" content="#FFC72E">
+  <meta name="theme-color" content="#12171A">
   <link rel="canonical" href="{{ page.canonical_url }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title }}">
@@ -16,26 +16,31 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="{{ 'assets/favicon.svg' | url }}">
+  <link rel="preload" href="{{ 'assets/fonts/rakkas.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ 'assets/fonts/archivo.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ 'assets/site.css' | url }}">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="{{ 'home' if page.is_homepage else 'inner' }}">
+{% import "partials/macros.html" as ui with context %}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="name" href="{{ nav.homepage.url | url }}">Mukul Namagiri</a>
+    <a class="name" href="{{ nav.homepage.url | url }}"{% if page.is_homepage %} aria-label="Mukul Namagiri, home"{% endif %}><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="sail" d="M14 3c5 2 10 5 12 9l-1 9-14 1C9 15 10 8 14 3Z"/><path class="hull" d="M3 22c8 3 17 3 26-2-2 6-7 9-13 9S5 27 3 22Z"/></svg>{% if not page.is_homepage %}<span>Mukul Namagiri</span>{% endif %}</a>
     <nav aria-label="Pages">
       {% for item in nav if not item.is_homepage %}<a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
-      {% endfor %}<a class="cv" href="{{ config.extra.cv | url }}">CV</a>
+      {% endfor %}<a href="{{ config.extra.cv | url }}">CV</a>
     </nav>
   </div>
 </header>
 <main id="main">{% block content %}{% endblock %}</main>
-<footer>
-  <div class="wrap">
+<footer class="scene">
+  <div class="wrap dawn-text">
     <h2>Get in touch</h2>
     <p class="mail"><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></p>
-    <p class="foot-links"><a href="{{ config.extra.cv | url }}">CV (PDF)</a><a href="{{ config.extra.github }}">GitHub</a><a href="{{ config.extra.linkedin }}">LinkedIn</a></p>
+  </div>
+  <div class="water">{{ ui.sea('wave-4', 'boat-dawn', light=false) }}
+    <p class="wrap foot-links"><a href="{{ config.extra.cv | url }}">CV (PDF)</a><a href="{{ config.extra.github }}">GitHub</a><a href="{{ config.extra.linkedin }}">LinkedIn</a><button type="button" class="calm" aria-pressed="false">Pause the sea</button></p>
   </div>
 </footer>
 <script src="{{ 'assets/site.js' | url }}" defer></script>

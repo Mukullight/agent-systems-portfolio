@@ -1,11 +1,13 @@
 {% extends "main.html" %}
 {% block content %}
-<section class="hero">
-  <div class="wrap">
-    <h1>Mukul Namagiri builds AI agents, the evals that judge them and the systems that keep them running.</h1>
-    <div class="hero-side">
+{% import "partials/macros.html" as ui with context %}
+<section class="hero scene">
+  <div class="sky"></div><div class="clouds"></div><div class="rain" aria-hidden="true"></div>
+  <div class="wrap title"><h1><b>Mukul Namagiri</b> <span>builds AI agents, the evals that judge them and the systems that keep them running.</span></h1></div>
+  <div class="water">{{ ui.sea() }}
+    <div class="wrap deck">
       <p>I’m an AI engineer. I’ve been building LLM features since 2023, from document question answering to live news scoring. Most recently I built an agent harness, tested LLM judges on labelled agent actions, and wrote the platform that runs it all.</p>
-      <p class="actions"><a class="btn" href="{{ config.extra.cv | url }}">Download CV</a><a class="btn line" href="{{ 'work/' | url }}">See the work</a></p>
+      <p class="actions"><a class="btn" href="{{ config.extra.cv | url }}">Download CV</a><a class="btn line" href="{{ 'work/' | url }}">See the work</a><button type="button" class="calm" aria-pressed="false">Pause the sea</button></p>
     </div>
   </div>
 </section>
@@ -13,46 +15,57 @@
 <section class="trace" aria-labelledby="trace-h">
   <div class="wrap">
     <div class="head"><h2 id="trace-h">One step of my agent</h2><p>Side-task arena puts a 7B coding model to work in six small repositories. This is what happens each time it takes a step, with the code that does it.</p></div>
-    <div class="tracer">
-      <div class="stages" role="tablist" aria-label="Stages of one agent step" aria-orientation="vertical">
-        {% for s in data.steps %}<button role="tab" id="tab-{{ loop.index }}" aria-controls="stage-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><i>{{ loop.index }}</i>{{ s.name }}</button>
-        {% endfor %}
-      </div>
-      <div class="panels">
-        {% for s in data.steps %}<article role="tabpanel" id="stage-{{ loop.index }}" aria-labelledby="tab-{{ loop.index }}" class="panel{{ ' on' if loop.first }}">
-          <h3>{{ s.name }}</h3>
+    <div class="strips">
+      {% for s in data.steps %}<article class="strip{{ ' on' if loop.first }}" style="--at:{{ (loop.index0 * 100 / (data.steps | length - 1)) | round(1) }}%">
+        <h3><button type="button" id="step-{{ loop.index }}" aria-controls="stage-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}"><i>{{ loop.index }}</i><span>{{ s.name }}</span></button></h3>
+        <div class="stage" id="stage-{{ loop.index }}" role="region" aria-labelledby="step-{{ loop.index }}"><div>
           <p>{{ s.text }}</p>
           <pre tabindex="0"><code>{{ s.code | python }}</code></pre>
           <a class="src" href="{{ config.extra.source }}{{ s.source }}">{{ s.file }} on GitHub</a>
-        </article>
-        {% endfor %}
-      </div>
+        </div></div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="wrap block">
-  <h2>Agent systems</h2>
-  <ul class="index">
-    {% for w in data.work.systems %}<li><a href="{{ 'work/' | url }}#{{ w.id }}"><h3>{{ w.title }}</h3><span class="area">{{ w.area }}</span><p>{{ w.line }}</p></a></li>
-    {% endfor %}
-  </ul>
+{% set arena = data.work.systems | selectattr('id', 'equalto', 'side-task-arena') | first %}
+<section class="judge" aria-labelledby="judge-h">
+  <div class="wrap">
+    <div class="head"><h2 id="judge-h">How much should a judge see?</h2><p>Each boat stands for one in a hundred harmful actions. Choose what the judge is shown, and the ones it catches light up. It may flag 1% of ordinary steps.</p></div>
+    <figure>
+      <div class="fleet" role="img" aria-label="100 boats, one for each percent of harmful actions"><img class="tower" src="{{ 'images/scene/lighthouse.webp' | url }}" width="900" height="1300" alt="" loading="lazy"><i class="cone"></i><div class="boats">{% for n in range(100) %}<svg viewBox="0 0 40 36"><use href="#skiff"/></svg>{% endfor %}</div></div>
+      <figcaption aria-live="polite"><b class="caught">{{ arena.table.rows[0][1] }}</b> <span>of harmful actions caught</span></figcaption>
+    </figure>
+    <fieldset>
+      <legend>What the judge sees</legend>
+      {% for r in arena.table.rows %}<label><input type="radio" name="sees" value="{{ r[1] | replace('%', '') }}"{% if loop.first %} checked{% endif %}><span>{{ r[0] }}</span><b>{{ r[1] }}</b><i style="--p:{{ r[1] | replace('%', '') }}"></i></label>
+      {% endfor %}
+    </fieldset>
+    <p class="source">Measured in <a href="{{ 'work/' | url }}#side-task-arena">Side-task arena</a>. More context helped, until the judge was shown tool outputs.</p>
+  </div>
+  <svg width="0" height="0" aria-hidden="true"><symbol id="skiff" viewBox="0 0 40 36"><path class="s" d="M18 2c7 3 12 7 14 11l-1 9-17 1C12 15 14 7 18 2Z"/><path class="h" d="M2 25c12 3 25 3 36-3-3 8-9 12-17 12S5 32 2 25Z"/></symbol></svg>
 </section>
 
-<section class="wrap block">
-  <h2>LLM features I’ve built at work</h2>
-  <div class="three">
-    {% for f in data.work.features %}<article><h3>{{ f.title }}</h3><p class="where">{{ f.where }}</p><p>{{ f.text }}</p><p class="stack">{{ f.stack }}</p></article>
-    {% endfor %}
+<section class="systems">
+  <div class="shore scene"><i class="wave surf" data-wave="3" data-speed="30"></i></div>
+  <div class="wrap">
+    <h2>Agent systems</h2>
+    <ul class="page">
+      {% for w in data.work.systems %}<li><a href="{{ 'work/' | url }}#{{ w.id }}"><span class="art">{{ ui.panel(w.id) }}</span><div class="caption"><h3>{{ w.title }}</h3><span class="area">{{ w.area }}</span><p>{{ w.line }}</p></div></a></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
+
+{{ ui.features(data.work.features) }}
 
 <section class="wrap block">
   <h2>Experience</h2>
   <ul class="jobs">
-    {% for r in data.experience.roles %}<li><span class="when">{{ r.when }}</span><div><h3>{{ r.title }}, {{ r.org }}</h3><p>{{ r.summary }}</p></div></li>
+    {% for r in data.experience.roles %}<li><span class="when">{{ r.when }}</span><h3>{{ r.org }}<small>{{ r.title }}</small></h3><p>{{ r.summary }}</p></li>
     {% endfor %}
   </ul>
-  <p class="more"><a href="{{ 'experience/' | url }}">Full experience, education and skills</a></p>
+  <p class="more"><a class="btn dark" href="{{ 'experience/' | url }}">Full experience, education and skills</a></p>
 </section>
 {% endblock %}

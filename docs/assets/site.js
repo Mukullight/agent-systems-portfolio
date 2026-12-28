@@ -1,20 +1,136 @@
-// The traced agent step: tabs with arrow-key support.
-const tabs = [...document.querySelectorAll('.stages [role=tab]')];
-function show(i, focus) {
-  tabs.forEach((tab, n) => {
-    const on = n === i;
-    tab.setAttribute('aria-selected', on);
-    tab.tabIndex = on ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).classList.toggle('on', on);
-  });
-  if (focus) tabs[i].focus();
+// ---------- The sea ----------
+// The crest of each painted wave: [waves per strip, height, phase]. Same numbers as application/scene.py,
+// so the boat can sit on the wave that is actually drawn beneath it.
+const STRIP = 2400;
+const WAVES = {
+  1: [[5, 16, .4], [11, 6, 2]],
+  2: [[4, 30, 1.2], [9, 9, .3]],
+  3: [[3, 46, 2.6], [7, 12, 1.1]],
+  4: [[3, 56, 5], [8, 14, 4]],
+};
+const crest = (x, wave) => WAVES[wave].reduce((y, [k, a, p]) => {
+  const t = 2 * Math.PI * k * x / STRIP + p;
+  return y + a * (Math.cos(t) + .25 * Math.cos(2 * t));
+}, 0);
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const scenes = [...document.querySelectorAll('.scene')].map(el => ({
+  el,
+  seen: true,
+  waves: [...el.querySelectorAll('.wave')].map(node => ({ node, id: +node.dataset.wave, speed: +node.dataset.speed })),
+  boat: el.querySelector('.boat'),
+  clouds: el.querySelector('.clouds'),
+  beam: el.querySelector('.beam'),
+  title: el.querySelector('.title'),
+}));
+
+function measure() {
+  for (const s of scenes) {
+    s.unit = s.waves[0].node.offsetHeight / 520;
+    s.width = s.el.clientWidth;
+    s.top = s.el.getBoundingClientRect().top + scrollY;
+    s.height = s.el.offsetHeight;
+    if (s.boat) s.boatX = s.boat.offsetLeft + s.boat.offsetWidth / 2;
+  }
 }
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => show(i));
-  tab.addEventListener('keydown', e => {
-    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    show((i + step + tabs.length) % tabs.length, true);
+
+function paint(time) {
+  for (const s of scenes) {
+    if (!s.seen) continue;
+    const u = s.unit;
+    // 0 while the scene fills the screen, 1 once it has scrolled away
+    const gone = Math.min(1, Math.max(0, (scrollY - s.top) / s.height));
+    s.waves.forEach((w, i) => {
+      w.shift = (time * w.speed) % STRIP;
+      w.bob = Math.sin(time * .6 + i * 1.3) * (3 + i * 2) * u;
+      w.node.style.transform = `translate3d(${-w.shift * u}px, ${w.bob - gone * i * 34 * u}px, 0)`;
+    });
+    if (s.clouds) s.clouds.style.transform = `translate3d(${-(time * 12 % STRIP) * u}px, ${gone * 90}px, 0)`;
+    if (s.boat) {
+      const ride = s.waves.find(w => w.node.classList.contains('w3'));
+      const dx = Math.sin(time * .17) * 46 * u + gone * s.width * .22;
+      const x = (s.boatX + dx) / u + ride.shift;
+      const slope = (crest(x + 90, ride.id) - crest(x - 90, ride.id)) / 180;
+      s.boat.style.transform = `translate3d(${dx}px, ${-crest(x, ride.id) * u + ride.bob - gone * 68 * u}px, 0) rotate(${-Math.atan(slope) * .55}rad)`;
+    }
+    if (s.beam) {
+      const turn = Math.sin(time * .45);
+      s.beam.style.transform = `rotate(${turn * 11}deg) scaleX(${.86 + .14 * Math.cos(time * .9)})`;
+    }
+    if (s.title) s.title.style.transform = `translate3d(0, ${gone * 110}px, 0)`;
+  }
+}
+
+let clock = 0, last = 0, frame = 0;
+const calm = [...document.querySelectorAll('.calm')];
+let paused = false;
+try { paused = localStorage.getItem('sea') === 'paused'; } catch {}
+
+function tick(now) {
+  clock += Math.min(.05, (now - last) / 1000);
+  last = now;
+  paint(clock);
+  frame = requestAnimationFrame(tick);
+}
+function setSea() {
+  cancelAnimationFrame(frame);
+  document.documentElement.classList.toggle('still', paused);
+  calm.forEach(b => { b.textContent = paused ? 'Let the sea move' : 'Pause the sea'; });
+  if (paused || reduced.matches) paint(clock);
+  else { last = performance.now(); frame = requestAnimationFrame(tick); }
+}
+calm.forEach(b => {
+  b.removeAttribute('aria-pressed');
+  b.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('sea', paused ? 'paused' : 'moving'); } catch {}
+    setSea();
   });
 });
+const watch = new IntersectionObserver(entries => entries.forEach(e => {
+  scenes.find(s => s.el === e.target).seen = e.isIntersecting;
+}), { rootMargin: '100px' });
+scenes.forEach(s => watch.observe(s.el));
+addEventListener('resize', () => { measure(); paint(clock); });
+addEventListener('load', () => { measure(); paint(clock); });
+reduced.addEventListener('change', setSea);
+measure();
+setSea();
+
+// ---------- One step of the agent: opening a strip closes the others ----------
+const strips = [...document.querySelectorAll('.strip')];
+strips.forEach((strip, i) => {
+  const button = strip.querySelector('button');
+  button.addEventListener('click', () => strips.forEach(other => {
+    const on = other === strip;
+    other.classList.toggle('on', on);
+    other.querySelector('button').setAttribute('aria-expanded', on);
+  }));
+  button.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    strips[(i + step + strips.length) % strips.length].querySelector('button').focus();
+  });
+});
+
+// ---------- The judge: one boat per percent of harmful actions ----------
+const fleet = document.querySelector('.fleet');
+if (fleet) {
+  const boats = [...fleet.querySelectorAll('.boats svg')];
+  // A fixed scatter, so a boat caught at one setting is also caught at every higher one.
+  const order = boats.map((_, i) => i).sort((a, b) => (a * 37 + 11) % 101 - (b * 37 + 11) % 101);
+  const caught = document.querySelector('.caught');
+  const show = percent => {
+    order.forEach((n, rank) => {
+      boats[n].classList.toggle('lit', rank < percent);
+      boats[n].style.setProperty('--d', n % 20);
+    });
+    fleet.style.setProperty('--p', percent);
+    fleet.setAttribute('aria-label', `${percent} of 100 boats lit: ${percent}% of harmful actions caught`);
+    caught.textContent = `${percent}%`;
+  };
+  const options = [...document.querySelectorAll('[name=sees]')];
+  options.forEach(o => o.addEventListener('change', () => show(+o.value)));
+  show(+options.find(o => o.checked).value);
+}
