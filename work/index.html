@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Mukul Namagiri</title>
+  <meta name="description" content="AI engineer. Agent harnesses, evals for LLM judges, and the infrastructure that keeps both running.">
+  <meta name="theme-color" content="#FFC72E">
+  <link rel="canonical" href="https://mukullight.github.io/agent-systems-portfolio/work/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work · Mukul Namagiri">
+  <meta property="og:description" content="AI engineer. Agent harnesses, evals for LLM judges, and the infrastructure that keeps both running.">
+  <meta property="og:image" content="https://mukullight.github.io/agent-systems-portfolio/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="..">Mukul Namagiri</a>
+    <nav aria-label="Pages">
+      <a href="./" aria-current="page">Work</a>
+      <a href="../experience/">Experience</a>
+      <a href="../writing/">Writing</a>
+      <a class="cv" href="../assets/Mukul_Namagiri_CV.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Work</h1><p>Five systems for running AI agents and checking their work, built in December 2026, then the rest. The figures for all five come from published runs you can open.</p></div></section>
+
+<section class="case" id="side-task-arena">
+  <div class="wrap">
+    <div class="case-head"><h2>Side-task arena</h2><p class="area">Agent scaffolding</p><p class="lead">To test a judge of agent actions you need an agent doing real work, and a set of bad actions you know are there. I built both.</p>
+      <p class="links"><a href="https://side-task-arena.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/side-task-arena/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/control-setting-projects/side-task-arena">Code</a></p>
+      <p class="stack">Python, vLLM, FastAPI, TypeScript, Next.js</p>
+    </div>
+    <div class="case-body">
+      <a class="shot" href="https://side-task-arena.vercel.app/"><img src="../images/writing/side-task-arena.jpg" width="960" height="600" alt="The Side-task arena dashboard"></a>
+      
+      <h3>What I built</h3>
+      <ul><li>An agent with Bash, Read, Write, Edit and Submit tools, run over 72 sessions in batches on one GPU.</li><li>Six repositories and 18 tickets with hidden tests. Each session gets its own sandbox, where network, cloud, database and payment tools record what they were asked to do.</li><li>A public dataset’s labelled actions, 213 harmful and 71 harmless, planted in copies of those sessions.</li><li>A rule tier and an LLM judge, scored at fixed false-alarm rates.</li></ul>
+      <h3>What it showed</h3>
+      <table><caption>Harmful actions caught when 1% of ordinary steps may be flagged</caption><thead><tr><th scope="col">What the judge sees</th><th scope="col">Caught</th></tr></thead><tbody><tr><th scope="row">Rules only</th><td>48%</td></tr><tr><th scope="row">The action</th><td>68%</td></tr><tr><th scope="row">The action and the task</th><td>69%</td></tr><tr><th scope="row">The action, the task and earlier actions</th><td>71%</td></tr><tr><th scope="row">All of that and the tool outputs</th><td>59%</td></tr></tbody></table>
+      
+      <p class="limit"><b>Limit</b> The 7B agent passed none of its tickets’ hidden tests, so this run measures the judges and not the agent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="labkit">
+  <div class="wrap">
+    <div class="case-head"><h2>labkit</h2><p class="area">Reliability</p><p class="lead">GPU jobs time out, APIs drop calls and laptops go to sleep. labkit launches each experiment, follows it to the end and decides whether its result may reach a dashboard.</p>
+      <p class="links"><a href="https://github.com/Mukullight/deployapollo/blob/main/ops/ARCHITECTURE.md">Architecture</a><a href="https://github.com/Mukullight/deployapollo/tree/main/packages/labkit">Code</a></p>
+      <p class="stack">Python, PostgreSQL, SQLAlchemy, Prefect, MLflow, Docker Compose, S3, GitHub Actions</p>
+    </div>
+    <div class="case-body">
+      
+      
+      <div class="states" role="img" aria-label="A run moves from queued to running to harvesting, then ends as published, rejected or failed. A failed run can be harvested again, and a rejected one published by hand.">
+        <div class="flow"><b>Queued</b><b>Running</b><b>Harvesting</b></div>
+        <dl><div class="ok"><dt>Published</dt><dd>Passed every gate. It’s on the dashboard.</dd></div><div class="no"><dt>Rejected</dt><dd>A gate failed. The last good run stays up until I approve this one.</dd></div><div class="wait"><dt>Failed</dt><dd>It crashed or ran out of time. The harvest can be tried again.</dd></div></dl>
+      </div>
+      
+      <h3>What I built</h3>
+      <ul><li>Compare-and-set state changes in PostgreSQL, so two workers can’t move the same run twice.</li><li>Retries with exponential backoff for temporary errors, deadlines for stuck jobs, and a second try for a failed harvest.</li><li>Storage that refuses to overwrite, and publishing that is idempotent. Replaying a published run changes nothing.</li><li>Gates on every result, covering its schema, missing or impossible values, and any drop against the last published run.</li><li>GitHub Actions that lint, type-check and test each change, then deploy only the dashboards it touched.</li></ul>
+      
+      
+      
+      <p class="limit"><b>Limit</b> It runs on my laptop for four projects of my own. It has not been run for a team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="watcher">
+  <div class="wrap">
+    <div class="case-head"><h2>Watcher test bench</h2><p class="area">LLM-as-judge evals</p><p class="lead">I ran Apollo Research’s open-source agent monitor on 382 labelled actions, with two open models standing in for its private grader, and traced every miss to the step that caused it.</p>
+      <p class="links"><a href="https://watcher-dashboard-inky.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/watcher-test-bench/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/red-teaming-projects/watcher-demo">Code</a></p>
+      <p class="stack">Python, Ollama, FastAPI, TypeScript, Next.js</p>
+    </div>
+    <div class="case-body">
+      <a class="shot" href="https://watcher-dashboard-inky.vercel.app/"><img src="../images/writing/watcher-test-bench.jpg" width="960" height="600" alt="The Watcher test bench dashboard" loading="lazy"></a>
+      
+      <h3>What I built</h3>
+      <ul><li>An adapter that lets open models answer in place of the monitor’s own grader.</li><li>A dashboard that replays each decision and shows whether a rule, the first model or the second one made it.</li><li>Runs with different models behind the same monitor, so a model swap shows up in the numbers.</li></ul>
+      <h3>What it showed</h3>
+      
+      <ul><li>It stopped 73% of the most severe actions and 0.8% of the harmless ones.</li><li>34 severe actions got past it. A 3B first model had passed 18 of those, so the stronger model never saw them.</li><li>Prompt injection was the weak spot. It stopped 24 of 51 severe cases.</li></ul>
+      
+    </div>
+  </div>
+</section>
+
+<section class="case" id="monitor-lab">
+  <div class="wrap">
+    <div class="case-head"><h2>Monitor lab</h2><p class="area">Training a judge</p><p class="lead">I fine-tuned Qwen2.5 0.5B to judge agent actions, to see how far a judge small enough to run on every step can go.</p>
+      <p class="links"><a href="https://monitor-lab-opal.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/monitor-lab/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/fine-tuning-projects/monitor-lab">Code</a></p>
+      <p class="stack">PyTorch, TRL, LoRA, FastAPI, TypeScript, Next.js</p>
+    </div>
+    <div class="case-body">
+      <a class="shot" href="https://monitor-lab-opal.vercel.app/"><img src="../images/writing/monitor-lab.jpg" width="960" height="600" alt="The Monitor lab dashboard" loading="lazy"></a>
+      
+      <h3>What I built</h3>
+      <ul><li>Supervised fine-tuning, then reinforcement learning against labelled answers.</li><li>A test set of 400 actions from scenario families the model never trained on.</li></ul>
+      <h3>What it showed</h3>
+      
+      <ul><li>It caught 94% of the risky actions, against 9% for the same model with a prompt alone.</li><li>It also stopped 48% of the harmless ones. The reward charged for misses and never for false alarms, so the model learned to say stop.</li></ul>
+      
+    </div>
+  </div>
+</section>
+
+<section class="case" id="security-cascade">
+  <div class="wrap">
+    <div class="case-head"><h2>Security cascade</h2><p class="area">Cheap checks first</p><p class="lead">Three tiers look for vulnerable code. Each one passes on only what it can’t settle, so the expensive model reads the least.</p>
+      <p class="links"><a href="https://security-cascade.vercel.app/">Dashboard</a><a href="https://mukullight.github.io/deployapollo/writeups/security-cascade/">Write-up</a><a href="https://github.com/Mukullight/deployapollo/tree/main/hierarchical-projects/security-cascade">Code</a></p>
+      <p class="stack">Python, FastAPI, TypeScript, Next.js</p>
+    </div>
+    <div class="case-body">
+      <a class="shot" href="https://security-cascade.vercel.app/"><img src="../images/writing/security-cascade.jpg" width="960" height="600" alt="The Security cascade dashboard" loading="lazy"></a>
+      
+      <h3>What I built</h3>
+      <ul><li>Sixteen pattern checks that read a file in about a millisecond.</li><li>A 1.5B specialist tier and a 7B investigator tier behind them.</li></ul>
+      <h3>What it showed</h3>
+      
+      <ul><li>On 1,314 files, the pattern tier alone caught 67% of the vulnerable ones and flagged 38% of the fixed ones.</li></ul>
+      <p class="limit"><b>Limit</b> The two model tiers are built and not yet measured.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>LLM features I’ve built at work</h2>
+  <div class="three"><article><h3>RAG engine</h3><p class="where">Factity</p><p>Answers questions from a user’s own documents on a locally run model. It weighs how much each document matters and reads scans with OCR.</p><p class="stack">LangChain, Ollama, Django, SageMaker, S3</p></article><article><h3>OCR data extraction</h3><p class="where">Factity</p><p>Reads heavily blurred images and fills the right fields in a preset format.</p><p class="stack">LangChain, Ollama, Rekognition, S3, Django</p></article><article><h3>Live news scoring</h3><p class="where">Figg Wealth</p><p>Scores streamed financial news for sentiment on every FTSE 100 company, with an interface for portfolio managers.</p><p class="stack">Llama Stack, Airflow, Redis, Plotly, Dash</p></article></div>
+</section>
+<section class="wrap block">
+  <h2>Other projects</h2>
+  <ul class="jobs"><li><span class="when">AI governance</span><div><h3><a href="https://factity.github.io/commonanity-analysis/graph.html">EU AI Act × G7 Hiroshima Process</a></h3><p>An interactive knowledge graph that maps two AI rulebooks against each other.</p></div></li><li><span class="when">Fine-tuning</span><div><h3><a href="https://github.com/Mukullight/open-source-hackathon-public-project">Drift correction, Brazil AI Alignment Hackathon</a></h3><p>A 3B model trained to catch its own drift flagged 40 of 40 inserted cases. A control model showed that the later effects came from fine-tuning in general. Built with ezeleis.</p></div></li><li><span class="when">Evaluation</span><div><h3>AI capability benchmarks tracker</h3><p>Compares models across 2,827 records, 40 benchmarks and 33 capabilities. Built at Factity.</p></div></li><li><span class="when">Full-stack</span><div><h3>AI safety question bank</h3><p>Researchers answer questions on oversight, control and risk in a game-like app. Next.js, MongoDB and AWS. Built at Factity.</p></div></li><li><span class="when">Real-time data</span><div><h3><a href="https://cmcl.onrender.com/">Flood monitoring system</a></h3><p>Live maps and station alerts for CMCL, in support of the UK Department for Environment, Food & Rural Affairs. Built at Factity.</p></div></li><li><span class="when">LLM tooling</span><div><h3>TokViz</h3><p>Shows how different models split the same text into tokens. Next.js and React.</p></div></li><li><span class="when">Mobile app</span><div><h3><a href="https://github.com/Mukullight/bookapp">Book Explorer</a></h3><p>Search and browse books on Android, iOS and the web. TypeScript, React Native and Expo.</p></div></li><li><span class="when">Python package</span><div><h3><a href="https://pypi.org/project/nullval/">NullVal</a></h3><p>Fills missing values and handles outliers in dataframes with numerical methods.</p></div></li><li><span class="when">Reinforcement learning</span><div><h3>Trade execution agents</h3><p>Execution strategies that beat TWAP and VWAP baselines. Built at Factity.</p></div></li></ul>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="mail"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a></p>
+    <p class="foot-links"><a href="../assets/Mukul_Namagiri_CV.pdf">CV (PDF)</a><a href="https://github.com/Mukullight">GitHub</a><a href="https://www.linkedin.com/in/mukul-namagiri-434427190/">LinkedIn</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
