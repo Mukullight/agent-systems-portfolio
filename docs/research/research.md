@@ -19,6 +19,81 @@ lead: "Things I’ve built, then my research and publications."
     </div>
 
     <article class="project">
+      <a class="project-media" href="https://mukullight.github.io/llm-architecture-gallery/"><img src="../../images/projects/llm-architecture-gallery.webp" alt="The release calendar, with a headline, four summary figures and a month grid for November 2019" loading="lazy"><span class="badge live">Live</span></a>
+      <div class="project-body">
+        <span class="n">Model architectures</span>
+        <h2>LLM Architecture Gallery</h2>
+        <p class="tagline">Every architecture in Sebastian Raschka’s gallery, in the order it was released.</p>
+        <ul class="bullets">
+          <li>152 architectures from 57 organizations, from GPT-2 XL in 2019 to December 2026, laid out as a release calendar.</li>
+          <li>Each model has its own page with its diagram, key specs and the math of every layer.</li>
+          <li>A table shows when each idea, such as grouped-query attention or mixture of experts, first appears, and how many models use it.</li>
+        </ul>
+        <ul class="chips"><li class="chip">Python</li><li class="chip">GitHub Pages</li></ul>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/llm-architecture-gallery/">Browse the calendar</a>
+          <a class="text-link" href="https://github.com/Mukullight/llm-architecture-gallery">Source on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="project-media" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/"><img src="../../images/projects/can-machines-think.webp" alt="Title card reading Can machines think?, a short film about Alan Turing’s imitation game" loading="lazy"><span class="badge">Animation</span></a>
+      <div class="project-body">
+        <span class="n">3D animation</span>
+        <h2>Can machines think?</h2>
+        <p class="tagline">A short animated film about Alan Turing’s imitation game, just under four minutes, with sound.</p>
+        <ul class="bullets">
+          <li>Rendered live in the browser as a 3D scene, with its own camera moves, lighting and soundtrack.</li>
+          <li>Captions carry the argument, and the quotations come from Turing’s 1950 paper.</li>
+        </ul>
+        <ul class="chips"><li class="chip">Three.js</li><li class="chip">WebGL</li><li class="chip">JavaScript</li><li class="chip">Web Audio</li></ul>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/">Watch the film</a>
+          <a class="text-link" href="https://github.com/Mukullight/llm-architecture-gallery/tree/main/imitation-game">Source on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="project-media" href="https://mukullight.github.io/random/gram_nuclear/blog/"><img src="../../images/projects/gram-nuclear.webp" alt="Title card reading Robots that forget nuclear physics, beside a cartoon robot" loading="lazy"><span class="badge">Unlearning</span></a>
+      <div class="project-body">
+        <span class="n">Access control in pretraining</span>
+        <h2>Robots that forget nuclear physics</h2>
+        <p class="tagline">Teaching a model nuclear physics in a part you can unplug, then checking whether it really forgets.</p>
+        <ul class="bullets">
+          <li>Tested GRAM (gradient-routed auxiliary modules) on a nuclear-physics corpus, training 77M-parameter models from scratch on 500M tokens each, on free Databricks compute.</li>
+          <li>Deleting the nuclear module cut nuclear knowledge from 47% of the baseline’s to 12%, close to the 4% of a model that never saw the data, with little cost to general ability.</li>
+          <li>A fine-tuning attack brought more of it back than it did for the filtered model, and bolting modules onto an already trained model removed nothing.</li>
+        </ul>
+        <ul class="chips"><li class="chip">PyTorch</li><li class="chip">Databricks</li><li class="chip">Python</li></ul>
+        <p>Each model was trained once, at a tenth of the paper’s scale, so small differences need a second seed.</p>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/random/gram_nuclear/blog/">Read the write-up</a>
+          <a class="text-link" href="https://github.com/Mukullight/random/tree/main/gram_nuclear">Source on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="project-media" href="https://mukullight.github.io/random/less_wrong_analysis/"><img src="../../images/projects/less-wrong-analysis.webp" alt="Plato and Aristotle, cut from a Renaissance painting, debating the orthogonality thesis under the title Less Wrong analysis" loading="lazy"><span class="badge">Animated essay</span></a>
+      <div class="project-body">
+        <span class="n">AI alignment reading</span>
+        <h2>Less Wrong analysis</h2>
+        <p class="tagline">My notes on twelve Less Wrong posts about the orthogonality thesis, acted out by figures cut from Renaissance paintings.</p>
+        <ul class="bullets">
+          <li>One page for each post, each ending with its own numbered sources and the pictures on it.</li>
+          <li>The figures move as you scroll, and “Hold still” stops all motion.</li>
+        </ul>
+        <ul class="chips"><li class="chip">Python</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li></ul>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/random/less_wrong_analysis/">Read it</a>
+          <a class="text-link" href="https://github.com/Mukullight/random/tree/main/less_wrong_analysis">Source on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
       <a class="project-media" href="https://cmcl.onrender.com/"><img src="../../images/flood.webp" alt="Flood monitoring dashboard"><span class="badge live">Live</span></a>
       <div class="project-body">
         <span class="n">Real-time geospatial analytics</span>
