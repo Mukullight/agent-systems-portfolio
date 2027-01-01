@@ -2,18 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://mukullight.github.io/agent-systems-portfolio/</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
-         <loc>https://mukullight.github.io/agent-systems-portfolio/experience/</loc>
-         <lastmod>2026-12-28</lastmod>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/blog/</loc>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
-         <loc>https://mukullight.github.io/agent-systems-portfolio/work/</loc>
-         <lastmod>2026-12-28</lastmod>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/about_me/education/</loc>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
-         <loc>https://mukullight.github.io/agent-systems-portfolio/writing/</loc>
-         <lastmod>2026-12-28</lastmod>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/about_me/me/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/about_me/work_exp/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/research/research/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/software/books/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mukullight.github.io/agent-systems-portfolio/software/skills/</loc>
+         <lastmod>2027-01-01</lastmod>
     </url>
 </urlset>

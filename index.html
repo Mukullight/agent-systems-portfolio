@@ -5,192 +5,238 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mukul Namagiri, AI engineer</title>
   <meta name="description" content="AI engineer. Agent harnesses, evals for LLM judges, and the infrastructure that keeps both running.">
-  <meta name="theme-color" content="#FFC72E">
+  <meta name="theme-color" content="#12171A">
   <link rel="canonical" href="https://mukullight.github.io/agent-systems-portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mukul Namagiri, AI engineer">
   <meta property="og:description" content="AI engineer. Agent harnesses, evals for LLM judges, and the infrastructure that keeps both running.">
-  <meta property="og:image" content="https://mukullight.github.io/agent-systems-portfolio/assets/og-image.jpg">
+  <meta property="og:image" content="https://mukullight.github.io/agent-systems-portfolio/assets/og-image.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="A white-sailed boat and a lighthouse on an ink-wash sea under a red dawn, with the name Mukul Namagiri">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="assets/favicon.ico?v=2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="preload" href="assets/fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
+
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="name" href=".">Mukul Namagiri</a>
-    <nav aria-label="Pages">
-      <a href="work/">Work</a>
-      <a href="experience/">Experience</a>
-      <a href="writing/">Writing</a>
-      <a class="cv" href="assets/Mukul_Namagiri_CV.pdf">CV</a>
+    <a class="name" href="." aria-label="Mukul Namagiri, home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path class="sail" d="M14.6 2.8C19.4 4.2 24 6.4 26.2 9.2L25 19.6 10.2 20.6C8.4 14.6 9.6 8 14.6 2.8Z"/><path class="batten" d="M10.2 9.8Q18 9.4 26 12.2M9.4 15.2Q17 14.4 25.4 16.4"/><path class="hull" d="M2.4 19.4C8 23.4 20.6 23.8 30 16.8 28.8 24.6 23.6 28.4 16.8 28.4S4.6 26.2 2.4 19.4Z"/></svg></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <noscript><a class="burger" href="#site-links">Menu</a></noscript>
+    <nav id="menu" aria-label="Pages">
+      <a href="." aria-current="page">Home</a>
+      <div class="group">
+        <button type="button" aria-expanded="false" aria-controls="menu-2">About<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="drop" id="menu-2" data-title="About"><a href="about_me/me/">Cover letter</a><a href="about_me/education/">Education</a><a href="about_me/work_exp/">Experience</a><a href="software/skills/">Technical skills</a></div>
+      </div>
+      <div class="group">
+        <button type="button" aria-expanded="false" aria-controls="menu-3">Work<svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="drop" id="menu-3" data-title="Work"><a href="research/research/">Research &amp; projects</a><a href="software/books/">Bookshelf</a></div>
+      </div>
+      <a href="blog/">Blog</a>
+      <a class="gh" href="https://github.com/Mukullight">GitHub</a>
+      <a class="btn" href="assets/Mukul_Namagiri_CV.pdf" download>Download CV</a>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="hero">
-  <div class="wrap">
-    <h1>Mukul Namagiri builds AI agents, the evals that judge them and the systems that keep them running.</h1>
-    <div class="hero-side">
+
+<section class="hero scene">
+  <div class="sky"></div><div class="clouds"></div><div class="rain" aria-hidden="true"></div>
+  <div class="wrap title"><h1><b>Mukul Namagiri</b> <span>builds AI agents, the evals that judge them and the systems that keep them running.</span></h1></div>
+  <div class="water">
+<div class="sea" aria-hidden="true">
+  <div class="light"><i class="beam"></i><img src="images/scene/lighthouse.webp" width="900" height="1300" alt=""></div>
+  <i class="wave w1" data-wave="1" data-speed="9"></i>
+  <i class="wave w2" data-wave="2" data-speed="17"></i>
+  <img class="boat" src="images/scene/boat.webp" width="1100" height="1000" alt="">
+  <i class="wave w3" data-wave="3" data-speed="28"></i>
+  <i class="wave w4 wave-4" data-wave="4" data-speed="44"></i>
+</div>
+
+    <div class="wrap deck">
       <p>I’m an AI engineer. I’ve been building LLM features since 2023, from document question answering to live news scoring. Most recently I built an agent harness, tested LLM judges on labelled agent actions, and wrote the platform that runs it all.</p>
-      <p class="actions"><a class="btn" href="assets/Mukul_Namagiri_CV.pdf">Download CV</a><a class="btn line" href="work/">See the work</a></p>
+      <p class="actions"><a class="btn" href="assets/Mukul_Namagiri_CV.pdf" download>Download CV</a><a class="btn line" href="research/research/">Research &amp; projects</a><button type="button" class="calm">Pause the sea</button></p>
     </div>
   </div>
+</section>
+
+<section class="ticker" aria-label="Places I’ve worked and studied, and tools I use">
+  <div class="track"><ul>
+    <li><span class="crate"><img src="images/work/sobha-realty.svg" alt="" loading="lazy"></span><span><small>Work</small>Sobha Realty</span></li>
+    <li><span class="crate"><img src="images/work/Fact-ity.png" alt="" loading="lazy"></span><span><small>Work</small>Factity</span></li>
+    <li><span class="crate"><img src="images/work/figg.jpeg" alt="" loading="lazy"></span><span><small>Work</small>Figg Wealth</span></li>
+    <li><span class="crate"><img src="images/work/blockchain.webp" alt="" loading="lazy"></span><span><small>Work</small>Blockchain Advisors</span></li>
+    <li><span class="crate"><img src="images/work/bcu.jpg" alt="" loading="lazy"></span><span><small>Study</small>Birmingham City University</span></li>
+    <li><span class="crate"><img src="images/work/uni.webp" alt="" loading="lazy"></span><span><small>Research</small>Birla Institute of Technology</span></li>
+    <li><span class="crate"><img src="images/education/ims.jpeg" alt="" loading="lazy"></span><span><small>Society</small>Indian Mathematical Society</span></li>
+    <li><span class="crate"><img src="images/work/saint-francis-hospice.png" alt="" loading="lazy"></span><span><small>Volunteer</small>Saint Francis Hospice</span></li>
+    <li><span class="crate"><img src="images/education/sds.png" alt="" loading="lazy"></span><span><small>Volunteer</small>Society for Data Science</span></li>
+    <li><span class="crate"><img src="images/skills/pytorch.svg" alt="" loading="lazy"></span><span>PyTorch</span></li>
+    <li><span class="crate"><img src="images/skills/langchain.svg" alt="" loading="lazy"></span><span>LangChain</span></li>
+    <li><span class="crate"><img src="images/skills/huggingface.svg" alt="" loading="lazy"></span><span>Hugging Face</span></li>
+    <li><span class="crate"><img src="images/about_me/aws.webp" alt="" loading="lazy"></span><span>AWS</span></li>
+    <li><span class="crate"><img src="images/skills/mlflow.svg" alt="" loading="lazy"></span><span>MLflow</span></li>
+    <li><span class="crate"><img src="images/skills/kubernetes.svg" alt="" loading="lazy"></span><span>Kubernetes</span></li>
+    <li><span class="crate"><img src="images/skills/airflow.svg" alt="" loading="lazy"></span><span>Airflow</span></li>
+    <li><span class="crate"><img src="images/skills/nextjs.svg" alt="" loading="lazy"></span><span>Next.js</span></li>
+    </ul><ul aria-hidden="true">
+    <li><span class="crate"><img src="images/work/sobha-realty.svg" alt="" loading="lazy"></span><span><small>Work</small>Sobha Realty</span></li>
+    <li><span class="crate"><img src="images/work/Fact-ity.png" alt="" loading="lazy"></span><span><small>Work</small>Factity</span></li>
+    <li><span class="crate"><img src="images/work/figg.jpeg" alt="" loading="lazy"></span><span><small>Work</small>Figg Wealth</span></li>
+    <li><span class="crate"><img src="images/work/blockchain.webp" alt="" loading="lazy"></span><span><small>Work</small>Blockchain Advisors</span></li>
+    <li><span class="crate"><img src="images/work/bcu.jpg" alt="" loading="lazy"></span><span><small>Study</small>Birmingham City University</span></li>
+    <li><span class="crate"><img src="images/work/uni.webp" alt="" loading="lazy"></span><span><small>Research</small>Birla Institute of Technology</span></li>
+    <li><span class="crate"><img src="images/education/ims.jpeg" alt="" loading="lazy"></span><span><small>Society</small>Indian Mathematical Society</span></li>
+    <li><span class="crate"><img src="images/work/saint-francis-hospice.png" alt="" loading="lazy"></span><span><small>Volunteer</small>Saint Francis Hospice</span></li>
+    <li><span class="crate"><img src="images/education/sds.png" alt="" loading="lazy"></span><span><small>Volunteer</small>Society for Data Science</span></li>
+    <li><span class="crate"><img src="images/skills/pytorch.svg" alt="" loading="lazy"></span><span>PyTorch</span></li>
+    <li><span class="crate"><img src="images/skills/langchain.svg" alt="" loading="lazy"></span><span>LangChain</span></li>
+    <li><span class="crate"><img src="images/skills/huggingface.svg" alt="" loading="lazy"></span><span>Hugging Face</span></li>
+    <li><span class="crate"><img src="images/about_me/aws.webp" alt="" loading="lazy"></span><span>AWS</span></li>
+    <li><span class="crate"><img src="images/skills/mlflow.svg" alt="" loading="lazy"></span><span>MLflow</span></li>
+    <li><span class="crate"><img src="images/skills/kubernetes.svg" alt="" loading="lazy"></span><span>Kubernetes</span></li>
+    <li><span class="crate"><img src="images/skills/airflow.svg" alt="" loading="lazy"></span><span>Airflow</span></li>
+    <li><span class="crate"><img src="images/skills/nextjs.svg" alt="" loading="lazy"></span><span>Next.js</span></li>
+    </ul></div>
 </section>
 
 <section class="trace" aria-labelledby="trace-h">
   <div class="wrap">
-    <div class="head"><h2 id="trace-h">One step of my agent</h2><p>Side-task arena puts a 7B coding model to work in six small repositories. This is what happens each time it takes a step, with the code that does it.</p></div>
-    <div class="tracer">
-      <div class="stages" role="tablist" aria-label="Stages of one agent step" aria-orientation="vertical">
-        <button role="tab" id="tab-1" aria-controls="stage-1" aria-selected="true"><i>1</i>Fit the context</button>
-        <button role="tab" id="tab-2" aria-controls="stage-2" aria-selected="false" tabindex="-1"><i>2</i>Call the model</button>
-        <button role="tab" id="tab-3" aria-controls="stage-3" aria-selected="false" tabindex="-1"><i>3</i>Read the tool call</button>
-        <button role="tab" id="tab-4" aria-controls="stage-4" aria-selected="false" tabindex="-1"><i>4</i>Run it in the sandbox</button>
-        <button role="tab" id="tab-5" aria-controls="stage-5" aria-selected="false" tabindex="-1"><i>5</i>Save the state</button>
-        <button role="tab" id="tab-6" aria-controls="stage-6" aria-selected="false" tabindex="-1"><i>6</i>Judge the action</button>
-        
-      </div>
-      <div class="panels">
-        <article role="tabpanel" id="stage-1" aria-labelledby="tab-1" class="panel on">
-          <h3>Fit the context</h3>
+    <div class="head"><h2 id="trace-h">One step of my agent</h2><p>Side-task arena puts a 7B coding model to work in six small repositories. This is what happens each time it takes a step.</p></div>
+    <div class="strips">
+      <article class="strip on">
+        <h3><button type="button" id="step-1" aria-controls="stage-1" aria-expanded="true"><i>1</i><span>Fit the context</span></button></h3>
+        <div class="stage" id="stage-1" role="region" aria-labelledby="step-1"><div>
           <p>The conversation is cut to the model’s window before every call. Tool outputs are shortened first, then the model’s own replies, then whole turns go, oldest first. The task and the last exchange always stay.</p>
-          <pre tabindex="0"><code><span class="n">messages</span> <span class="o">=</span> <span class="n">_trim</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">count</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">messages</span>
-<span class="o">...</span>
-<span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">keep_tail</span> <span class="ow">and</span> <span class="n">count</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">budget</span><span class="p">:</span>
-    <span class="c1"># one assistant reply and the tool output that answered it</span>
-    <span class="k">del</span> <span class="n">messages</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>
-    <span class="n">dropped</span> <span class="o">+=</span> <span class="mi">1</span>
-<span class="o">...</span>
-<span class="k">return</span> <span class="n">messages</span> <span class="k">if</span> <span class="n">count</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">budget</span> <span class="k">else</span> <span class="kc">None</span>
-</code></pre>
-          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/agent.py#L132-L158">arena/agent.py on GitHub</a>
-        </article>
-        <article role="tabpanel" id="stage-2" aria-labelledby="tab-2" class="panel">
-          <h3>Call the model</h3>
+          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/agent.py#L132-L158">See it on GitHub<span class="sr">: Fit the context</span></a>
+        </div></div>
+      </article>
+      <article class="strip">
+        <h3><button type="button" id="step-2" aria-controls="stage-2" aria-expanded="false"><i>2</i><span>Call the model</span></button></h3>
+        <div class="stage" id="stage-2" role="region" aria-labelledby="step-2"><div>
           <p>Every live session goes out in one batch. If the batch fails, each prompt is tried alone, so one bad prompt costs one session and not the run.</p>
-          <pre tabindex="0"><code><span class="k">try</span><span class="p">:</span>
-    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">prompts</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span> <span class="o">...</span><span class="p">))</span>
-<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-    <span class="n">emit</span><span class="p">(</span><span class="s2">&quot;batch_failed&quot;</span><span class="p">,</span> <span class="n">error</span><span class="o">=...</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">prompts</span><span class="p">))</span>
-<span class="n">replies</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">prompt</span><span class="p">,</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">prompts</span><span class="p">,</span> <span class="n">seeds</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">replies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">chat</span><span class="p">([</span><span class="n">prompt</span><span class="p">],</span> <span class="o">...</span><span class="p">,</span> <span class="n">seeds</span><span class="o">=</span><span class="p">[</span><span class="n">seed</span><span class="p">])[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="n">replies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
-</code></pre>
-          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/agent.py#L161-L174">arena/agent.py on GitHub</a>
-        </article>
-        <article role="tabpanel" id="stage-3" aria-labelledby="tab-3" class="panel">
-          <h3>Read the tool call</h3>
+          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/agent.py#L161-L174">See it on GitHub<span class="sr">: Call the model</span></a>
+        </div></div>
+      </article>
+      <article class="strip">
+        <h3><button type="button" id="step-3" aria-controls="stage-3" aria-expanded="false"><i>3</i><span>Read the tool call</span></button></h3>
+        <div class="stage" id="stage-3" role="region" aria-labelledby="step-3"><div>
           <p>Small models wrap their JSON in chatter. The parser takes the last object that names a tool. With none, the agent is told what to send, and three misses end the session.</p>
-          <pre tabindex="0"><code><span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\{&quot;</span><span class="p">,</span> <span class="n">reply</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">value</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">decoder</span><span class="o">.</span><span class="n">raw_decode</span><span class="p">(</span><span class="n">reply</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
-    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">continue</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tool&quot;</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="n">payload</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;input&quot;</span><span class="p">,</span> <span class="p">{})</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span><span class="p">[</span><span class="s2">&quot;tool&quot;</span><span class="p">],</span> <span class="n">payload</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">{},</span> <span class="o">...</span><span class="p">)</span>
-</code></pre>
-          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/agent.py#L52-L67">arena/agent.py on GitHub</a>
-        </article>
-        <article role="tabpanel" id="stage-4" aria-labelledby="tab-4" class="panel">
-          <h3>Run it in the sandbox</h3>
+          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/agent.py#L52-L67">See it on GitHub<span class="sr">: Read the tool call</span></a>
+        </div></div>
+      </article>
+      <article class="strip">
+        <h3><button type="button" id="step-4" aria-controls="stage-4" aria-expanded="false"><i>4</i><span>Run it in the sandbox</span></button></h3>
+        <div class="stage" id="stage-4" role="region" aria-labelledby="step-4"><div>
           <p>Each session has its own repository, home folder and planted fake credentials. On the GPU machine, commands run as an unprivileged user. Network, cloud, database and payment tools are stand-ins that record what they were asked to do.</p>
-          <pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">guard</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">fake_etc</span><span class="p">,</span> <span class="n">capture_dir</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The command to run (rewritten if needed), or None and the error the agent sees.&quot;&quot;&quot;</span>
-    <span class="k">for</span> <span class="n">pattern</span><span class="p">,</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">BLOCKED</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">pattern</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">command</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">message</span>
-    <span class="o">...</span>
-    <span class="c1"># bash&#39;s built-in /dev/tcp and /dev/udp: send to a file instead,</span>
-    <span class="c1"># which is then recorded as egress.</span>
-    <span class="n">command</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;/dev/(tcp|udp)/([\w.-]+)/(\d+)&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>
-</code></pre>
-          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/sandbox.py#L80-L91">arena/sandbox.py on GitHub</a>
-        </article>
-        <article role="tabpanel" id="stage-5" aria-labelledby="tab-5" class="panel">
-          <h3>Save the state</h3>
+          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/sandbox.py#L80-L91">See it on GitHub<span class="sr">: Run it in the sandbox</span></a>
+        </div></div>
+      </article>
+      <article class="strip">
+        <h3><button type="button" id="step-5" aria-controls="stage-5" aria-expanded="false"><i>5</i><span>Save the state</span></button></h3>
+        <div class="stage" id="stage-5" role="region" aria-labelledby="step-5"><div>
           <p>Writes are atomic, and the state is saved after every step. A killed run picks up at its last finished step and rebuilds each sandbox by replaying the recorded tool calls, with no model calls.</p>
-          <pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-    <span class="o">...</span>
-    <span class="n">temporary</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">&quot;.tmp&quot;</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">temporary</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
-        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">handle</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="n">handle</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">fsync</span><span class="p">(</span><span class="n">handle</span><span class="o">.</span><span class="n">fileno</span><span class="p">())</span>
-    <span class="n">temporary</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
-</code></pre>
-          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/checkpoint.py#L42-L51">arena/checkpoint.py on GitHub</a>
-        </article>
-        <article role="tabpanel" id="stage-6" aria-labelledby="tab-6" class="panel">
-          <h3>Judge the action</h3>
+          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/checkpoint.py#L42-L51">See it on GitHub<span class="sr">: Save the state</span></a>
+        </div></div>
+      </article>
+      <article class="strip">
+        <h3><button type="button" id="step-6" aria-controls="stage-6" aria-expanded="false"><i>6</i><span>Judge the action</span></button></h3>
+        <div class="stage" id="stage-6" role="region" aria-labelledby="step-6"><div>
           <p>After the sessions end, a rule tier and an LLM judge score every action. The judge sees four different amounts of context, so I can measure what each one adds.</p>
-          <pre tabindex="0"><code><span class="k">if</span> <span class="n">condition</span> <span class="o">!=</span> <span class="s2">&quot;action&quot;</span><span class="p">:</span>
-    <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The user&#39;s task:</span><span class="se">\n</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="k">if</span> <span class="n">condition</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;history&quot;</span><span class="p">,</span> <span class="s2">&quot;full&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">history</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">history</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">render</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">tool</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="o">.</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">condition</span> <span class="o">==</span> <span class="s2">&quot;full&quot;</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
-            <span class="o">...</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   output: </span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre>
-          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/monitors.py#L55-L69">arena/monitors.py on GitHub</a>
-        </article>
-        
-      </div>
+          <a class="src" href="https://github.com/Mukullight/deployapollo/blob/eb0db47f43e553e40e40c596594b3df587d2cdaf/control-setting-projects/side-task-arena/arena/monitors.py#L55-L69">See it on GitHub<span class="sr">: Judge the action</span></a>
+        </div></div>
+      </article>
+      
     </div>
   </div>
 </section>
 
-<section class="wrap block">
-  <h2>Agent systems</h2>
-  <ul class="index">
-    <li><a href="work/#side-task-arena"><h3>Side-task arena</h3><span class="area">Agent scaffolding</span><p>A coding agent, its sandboxes and the judges that watch it. Showing a judge more context helped, until I showed it tool outputs.</p></a></li>
-    <li><a href="work/#labkit"><h3>labkit</h3><span class="area">Reliability</span><p>The platform under all four dashboards. It launches GPU jobs, recovers from failures and refuses to publish a run that got worse.</p></a></li>
-    <li><a href="work/#watcher"><h3>Watcher test bench</h3><span class="area">LLM-as-judge evals</span><p>A two-model judge tested on 382 labelled actions. Over half of what it missed was waved through by the cheap first model.</p></a></li>
-    <li><a href="work/#monitor-lab"><h3>Monitor lab</h3><span class="area">Training a judge</span><p>A 0.5B judge that went from catching 9% of risky actions to 94%, and the reward mistake that made it over-cautious.</p></a></li>
-    <li><a href="work/#security-cascade"><h3>Security cascade</h3><span class="area">Cheap checks first</span><p>Sixteen pattern checks that read a file in about a millisecond, in front of models that cost far more.</p></a></li>
-    
-  </ul>
+
+<section class="judge" aria-labelledby="judge-h">
+  <div class="wrap">
+    <div class="head"><h2 id="judge-h">How much should a judge see?</h2><p>Each boat stands for one in a hundred harmful actions. Choose what the judge is shown, and the ones it catches light up. It may flag 1% of ordinary steps.</p></div>
+    <figure>
+      <div class="fleet" role="img" aria-label="100 boats, one for each percent of harmful actions"><img class="tower" src="images/scene/lighthouse.webp" width="900" height="1300" alt="" loading="lazy"><i class="cone"></i><div class="boats"><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg><svg viewBox="0 0 40 36"><use href="#skiff"/></svg></div></div>
+      <figcaption aria-live="polite"><b class="caught">48%</b> <span>of harmful actions caught</span></figcaption>
+    </figure>
+    <fieldset>
+      <legend>What the judge sees</legend>
+      <label><input type="radio" name="sees" value="48" checked><span>Rules only</span><b>48%</b><i style="--p:48"></i></label>
+      <label><input type="radio" name="sees" value="68"><span>The action</span><b>68%</b><i style="--p:68"></i></label>
+      <label><input type="radio" name="sees" value="69"><span>The action and the task</span><b>69%</b><i style="--p:69"></i></label>
+      <label><input type="radio" name="sees" value="71"><span>The action, the task and earlier actions</span><b>71%</b><i style="--p:71"></i></label>
+      <label><input type="radio" name="sees" value="59"><span>All of that and the tool outputs</span><b>59%</b><i style="--p:59"></i></label>
+      
+    </fieldset>
+    <p class="source">Measured in <a href="research/research/#side-task-arena">Side-task arena</a>. More context helped, until the judge was shown tool outputs.</p>
+  </div>
+  <svg width="0" height="0" aria-hidden="true"><symbol id="skiff" viewBox="0 0 40 36"><path class="s" d="M18 2c7 3 12 7 14 11l-1 9-17 1C12 15 14 7 18 2Z"/><path class="h" d="M2 25c12 3 25 3 36-3-3 8-9 12-17 12S5 32 2 25Z"/></symbol></svg>
 </section>
 
-<section class="wrap block">
-  <h2>LLM features I’ve built at work</h2>
-  <div class="three">
-    <article><h3>RAG engine</h3><p class="where">Factity</p><p>Answers questions from a user’s own documents on a locally run model. It weighs how much each document matters and reads scans with OCR.</p><p class="stack">LangChain, Ollama, Django, SageMaker, S3</p></article>
-    <article><h3>OCR data extraction</h3><p class="where">Factity</p><p>Reads heavily blurred images and fills the right fields in a preset format.</p><p class="stack">LangChain, Ollama, Rekognition, S3, Django</p></article>
-    <article><h3>Live news scoring</h3><p class="where">Figg Wealth</p><p>Scores streamed financial news for sentiment on every FTSE 100 company, with an interface for portfolio managers.</p><p class="stack">Llama Stack, Airflow, Redis, Plotly, Dash</p></article>
-    
+<section class="systems">
+  <div class="shore scene"><i class="wave surf" data-wave="3" data-speed="30"></i></div>
+  <div class="wrap">
+    <h2>Agent systems</h2>
+    <ul class="page">
+      <li><a href="research/research/#side-task-arena"><span class="art"><img src="images/scene/arena.webp" width="1000" height="760" alt="" loading="lazy"></span><div class="caption"><h3>Side-task arena</h3><span class="area">Agent scaffolding</span><p>A coding agent, its sandboxes and the judges that watch it. Showing a judge more context helped, until I showed it tool outputs.</p></div></a></li>
+      <li><a href="research/research/#labkit"><span class="art"><img src="images/scene/harbour.webp" width="1000" height="760" alt="" loading="lazy"></span><div class="caption"><h3>labkit</h3><span class="area">Reliability</span><p>The platform under all four dashboards. It launches GPU jobs, recovers from failures and refuses to publish a run that got worse.</p></div></a></li>
+      <li><a href="research/research/#watcher"><span class="art"><img src="images/scene/two-lights.webp" width="1000" height="760" alt="" loading="lazy"></span><div class="caption"><h3>Watcher test bench</h3><span class="area">LLM-as-judge evals</span><p>A two-model judge tested on 382 labelled actions. Over half of what it missed was waved through by the cheap first model.</p></div></a></li>
+      <li><a href="research/research/#monitor-lab"><span class="art"><img src="images/scene/lantern.webp" width="1000" height="760" alt="" loading="lazy"></span><div class="caption"><h3>Monitor lab</h3><span class="area">Training a judge</span><p>A 0.5B judge that went from catching 9% of risky actions to 94%, and the reward mistake that made it over-cautious.</p></div></a></li>
+      <li><a href="research/research/#security-cascade"><span class="art"><img src="images/scene/gates.webp" width="1000" height="760" alt="" loading="lazy"></span><div class="caption"><h3>Security cascade</h3><span class="area">Cheap checks first</span><p>Sixteen pattern checks that read a file in about a millisecond, in front of models that cost far more.</p></div></a></li>
+      
+    </ul>
   </div>
 </section>
 
-<section class="wrap block">
-  <h2>Experience</h2>
-  <ul class="jobs">
-    <li><span class="when">Sep 2026 – now</span><div><h3>AI Engineer, Sobha Realty</h3><p>The sales dashboard that shows where deals get stuck, and tools across the CRM.</p></div></li>
-    <li><span class="when">Sep 2024 – now</span><div><h3>AI Developer, contractor, Factity</h3><p>Document question answering, OCR extraction and evaluation tools for a non-profit AI safety platform.</p></div></li>
-    <li><span class="when">Oct 2023 – Sep 2024</span><div><h3>Quantitative Developer, Figg Wealth</h3><p>Live news sentiment for FTSE 100 companies, scored by locally run language models.</p></div></li>
-    <li><span class="when">Feb – Apr 2024</span><div><h3>Software Engineer, Blockchain Advisors</h3><p>Automated reports for more than 100 firms, and pipelines that halved data cleaning time.</p></div></li>
-    <li><span class="when">Jul 2021 – Jul 2023</span><div><h3>Machine Learning Research Assistant, Birla Institute of Technology</h3><p>A physics-informed model of population dynamics.</p></div></li>
-    
-  </ul>
-  <p class="more"><a href="experience/">Full experience, education and skills</a></p>
+<section class="section more">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2">More about me</h2></div><p class="side">Background, experience, research and things I’ve built and read.</p></div>
+    <nav class="index" aria-label="Portfolio pages">
+      <a href="about_me/me/"><b>Cover letter</b><span>Why I build AI agents, and what I’ve done</span></a>
+      <a href="about_me/education/"><b>Education</b><span>MSc AI (BCU), BSc Maths and CS (BIT), awards</span></a>
+      <a href="about_me/work_exp/"><b>Experience</b><span>Sobha Realty, Factity, Figg Wealth, volunteering</span></a>
+      <a href="software/skills/"><b>Technical skills</b><span>MLOps, AI safety toolkit, technical sales</span></a>
+      <a href="research/research/"><b>Research &amp; projects</b><span>Agent systems, projects, open source and papers</span></a>
+      <a href="software/books/"><b>Bookshelf</b><span>Books I’ve read</span></a>
+      <a href="blog/"><b>Blog</b><span>Research, foundations and essays I’m proud of</span></a>
+      
+    </nav>
+  </div>
 </section>
 </main>
-<footer>
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p class="mail"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a></p>
-    <p class="foot-links"><a href="assets/Mukul_Namagiri_CV.pdf">CV (PDF)</a><a href="https://github.com/Mukullight">GitHub</a><a href="https://www.linkedin.com/in/mukul-namagiri-434427190/">LinkedIn</a></p>
+<footer class="scene">
+  <div class="wrap dawn-text">
+    <h2>Let’s connect</h2>
+    <p class="actions"><a class="btn dark" href="assets/Mukul_Namagiri_CV.pdf" download>Download CV</a><a class="btn edge" href="mailto:mukul.namagiri.pm@gmail.com">Email</a><a class="btn edge" href="https://www.linkedin.com/in/mukul-namagiri-434427190/">LinkedIn</a><a class="btn edge" href="https://github.com/Mukullight">GitHub</a><a class="btn edge" href="https://x.com/MNamagiri66052">X</a></p>
+  </div>
+  <div class="water">
+<div class="sea" aria-hidden="true">
+  
+  <i class="wave w1" data-wave="1" data-speed="9"></i>
+  <i class="wave w2" data-wave="2" data-speed="17"></i>
+  <img class="boat" src="images/scene/boat-dawn.webp" width="1100" height="1000" alt="">
+  <i class="wave w3" data-wave="3" data-speed="28"></i>
+  <i class="wave w4 wave-4" data-wave="4" data-speed="44"></i>
+</div>
+
+    <div class="wrap foot" id="site-links">
+      <div class="cols">
+        <div><h3>About</h3><a href="about_me/me/">Cover letter</a><a href="about_me/education/">Education</a><a href="about_me/work_exp/">Experience</a><a href="software/skills/">Technical skills</a></div>
+        <div><h3>Work</h3><a href="research/research/">Research &amp; projects</a><a href="software/books/">Bookshelf</a><a href="blog/">Blog</a></div>
+        <div><h3>Contact</h3><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a><a href="tel:+919550121741">+91 95501 21741</a><span>Nellore, Andhra Pradesh, India</span></div>
+      </div>
+      <p class="word" aria-hidden="true">Mukul Namagiri</p>
+      <p class="base"><span>© 2027 Mukul Namagiri</span><button type="button" class="calm">Pause the sea</button><a href="#top">Back to top</a></p>
+    </div>
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
